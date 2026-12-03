@@ -1,0 +1,40 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="112dp"
+    android:height="112dp"
+    android:viewportWidth="112"
+    android:viewportHeight="112">
+    <!-- Subtle outer ring -->
+    <path
+        android:fillColor="#147C6CF6"
+        android:pathData="M56,12 A44,44 0 1,1 55.99,12 Z" />
+    <!-- Target concentric rings -->
+    <path
+        android:strokeColor="#7C6CF6"
+        android:strokeWidth="2.5"
+        android:pathData="M56,28 A28,28 0 1,1 55.99,28 Z" />
+    <path
+        android:fillColor="#2610B981"
+        android:strokeColor="#10B981"
+        android:strokeWidth="2.5"
+        android:pathData="M56,40 A16,16 0 1,1 55.99,40 Z" />
+    <!-- Center Bullseye -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M56,50 A6,6 0 1,1 55.99,50 Z" />
+    <!-- Playful Diagonal Arrow hitting bullseye -->
+    <path
+        android:strokeColor="#FBBF24"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M86,26 L58,54" />
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M86,26 L75,26 L81,20 L92,20 L92,31 L86,37 Z" />
+    <!-- Twinkling Star -->
+    <path
+        android:fillColor="#FB7185"
+        android:pathData="M24,30 L26.2,35.2 L31.5,37.5 L26.2,39.8 L24,45 L21.8,39.8 L16.5,37.5 L21.8,35.2 Z" />
+    <path
+        android:fillColor="#7C6CF6"
+        android:pathData="M87,74 A3.5,3.5 0 1,1 86.99,74 Z" />
+</vector>

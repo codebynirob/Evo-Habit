@@ -1,0 +1,6 @@
+{
+  "name": "Evo Habit",
+  "description": "Soft UI personal habit and streak tracker with daily progress visualizations, dark mode, offline synchronization, and reminders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

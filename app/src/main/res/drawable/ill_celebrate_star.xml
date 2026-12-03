@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- Glow Aura -->
+    <path
+        android:fillColor="#1AFBBF24"
+        android:pathData="M48,10 A38,38 0 1,1 47.99,10 Z" />
+    <!-- Playful 5-Point Star -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M48,20 L55.4,35.6 L72.6,37.9 L60,49.8 L63.2,66.8 L48,58.5 L32.8,66.8 L36,49.8 L23.4,37.9 L40.6,35.6 Z" />
+    <!-- Happy Minimalist Smile on Star -->
+    <path
+        android:fillColor="#18181B"
+        android:pathData="M43,44 A2,2 0 1,1 42.99,44 Z" />
+    <path
+        android:fillColor="#18181B"
+        android:pathData="M53,44 A2,2 0 1,1 52.99,44 Z" />
+    <path
+        android:strokeColor="#18181B"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M44,50 C46,52.8 50,52.8 52,50" />
+    <!-- Orbit Sparkles -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M20,24 L21.8,28 L25.8,29.8 L21.8,31.6 L20,35.6 L18.2,31.6 L14.2,29.8 L18.2,28 Z" />
+    <path
+        android:fillColor="#7C6CF6"
+        android:pathData="M78,60 A3.5,3.5 0 1,1 77.99,60 Z" />
+</vector>

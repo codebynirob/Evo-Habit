@@ -1,0 +1,48 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Soft orbital halo -->
+    <path
+        android:fillColor="#1A10B981"
+        android:pathData="M60,16 A44,44 0 1,1 59.99,16 Z" />
+    <!-- Minimalist pot / base -->
+    <path
+        android:fillColor="#267C6CF6"
+        android:strokeColor="#7C6CF6"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M42,76 L78,76 L73,96 C72.5,98.5 70.5,100 68,100 L52,100 C49.5,100 47.5,98.5 47,96 Z" />
+    <!-- Pot rim -->
+    <path
+        android:fillColor="#7C6CF6"
+        android:pathData="M39,72 L81,72 C82.6,72 84,73.3 84,75 C84,76.6 82.6,78 81,78 L39,78 C37.4,78 36,76.6 36,75 C36,73.3 37.4,72 39,72 Z" />
+    <!-- Stem -->
+    <path
+        android:strokeColor="#10B981"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M60,72 L60,40" />
+    <!-- Left Leaf -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M60,56 C44,56 36,46 38,34 C49,33 59,42 60,56 Z" />
+    <!-- Right Leaf -->
+    <path
+        android:fillColor="#34D399"
+        android:pathData="M60,46 C76,46 84,36 82,24 C71,23 61,32 60,46 Z" />
+    <!-- Floating Spark Star Top Left -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M27,26 L29.5,31.5 L35,34 L29.5,36.5 L27,42 L24.5,36.5 L19,34 L24.5,31.5 Z" />
+    <!-- Floating Spark Star Top Right -->
+    <path
+        android:fillColor="#FB7185"
+        android:pathData="M94,38 L95.8,42.2 L100,44 L95.8,45.8 L94,50 L92.2,45.8 L88,44 L92.2,42.2 Z" />
+    <!-- Tiny Playful Dot -->
+    <path
+        android:fillColor="#7C6CF6"
+        android:pathData="M91,68 A3.5,3.5 0 1,1 90.99,68 Z" />
+</vector>

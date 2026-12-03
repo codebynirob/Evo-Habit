@@ -1,0 +1,3609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NeuHabit — Soft UI Habit & Streak Tracker</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-main: #e0e5ec;
+      --bg-elevated: #e6ebf2;
+      --text-primary: #31344b;
+      --text-secondary: #6d7587;
+      --text-muted: #8e96a8;
+      --shadow-light: #ffffff;
+      --shadow-dark: #a3b1c6;
+      --accent-primary: #6c5ce7;
+      --accent-secondary: #00b894;
+      --accent-flame: #ff7675;
+      --accent-amber: #fdcb6e;
+      --card-border: rgba(255, 255, 255, 0.55);
+      --neu-flat: 6px 6px 12px rgba(163, 177, 198, 0.6), -6px -6px 12px rgba(255, 255, 255, 0.9);
+      --neu-sm: 3.5px 3.5px 7px rgba(163, 177, 198, 0.55), -3.5px -3.5px 7px rgba(255, 255, 255, 0.9);
+      --neu-lg: 10px 10px 20px rgba(163, 177, 198, 0.65), -10px -10px 20px rgba(255, 255, 255, 0.95);
+      /* Softened, crisp inner shadows */
+      --neu-inset: inset 2px 2px 4px rgba(163, 177, 198, 0.42), inset -2px -2px 4px rgba(255, 255, 255, 0.85);
+      --neu-inset-sm: inset 1.5px 1.5px 3px rgba(163, 177, 198, 0.35), inset -1.5px -1.5px 3px rgba(255, 255, 255, 0.8);
+      --neu-inset-deep: inset 2.5px 2.5px 5px rgba(163, 177, 198, 0.48), inset -2.5px -2.5px 5px rgba(255, 255, 255, 0.9);
+      /* Balanced, expressive spring & fluid timing tokens (400ms - 650ms) */
+      --spring-snappy: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --spring-bar: cubic-bezier(0.25, 1.35, 0.5, 1);
+      --ease-out-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-main: #292d32;
+      --bg-elevated: #2e3339;
+      --text-primary: #e6ecf5;
+      --text-secondary: #9aa4b2;
+      --text-muted: #6c7582;
+      --shadow-light: #353b42;
+      --shadow-dark: #1d2024;
+      --accent-primary: #8b7cf6;
+      --accent-secondary: #10b981;
+      --accent-flame: #ff6b6b;
+      --accent-amber: #fbbf24;
+      --card-border: rgba(255, 255, 255, 0.05);
+      --neu-flat: 6px 6px 13px rgba(18, 20, 24, 0.75), -5px -5px 11px rgba(56, 62, 70, 0.45);
+      --neu-sm: 3.5px 3.5px 7px rgba(18, 20, 24, 0.7), -3px -3px 6px rgba(56, 62, 70, 0.4);
+      --neu-lg: 10px 10px 22px rgba(15, 17, 20, 0.85), -8px -8px 18px rgba(56, 62, 70, 0.45);
+      /* Softened, crisp dark inner shadows */
+      --neu-inset: inset 2px 2px 4px rgba(12, 14, 17, 0.55), inset -1.5px -1.5px 3px rgba(52, 57, 66, 0.4);
+      --neu-inset-sm: inset 1.5px 1.5px 3px rgba(12, 14, 17, 0.48), inset -1px -1px 2.5px rgba(52, 57, 66, 0.35);
+      --neu-inset-deep: inset 2.5px 2.5px 5px rgba(12, 14, 17, 0.62), inset -2px -2px 4px rgba(52, 57, 66, 0.45);
+    }
+
+    /* 1. SKEUOMORPHISM: Brushed metal, stitched leather & recessed LED displays */
+    [data-theme="skeuomorphism"] {
+      --bg-main: #d4cfc7;
+      --bg-elevated: #dfd9d0;
+      --text-primary: #2b2623;
+      --text-secondary: #5c534c;
+      --text-muted: #7d7269;
+      --accent-primary: #c05621;
+      --accent-secondary: #2f855a;
+      --accent-flame: #dd6b20;
+      --accent-amber: #d69e2e;
+      --card-border: #f7f4f0;
+      --neu-flat: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -2px 3px rgba(0,0,0,0.18), 0 6px 14px rgba(43,38,35,0.28), 0 1px 3px rgba(0,0,0,0.3);
+      --neu-sm: inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 2px rgba(0,0,0,0.2), 0 3px 6px rgba(43,38,35,0.25);
+      --neu-lg: inset 0 2px 1px rgba(255,255,255,0.9), 0 14px 28px rgba(0,0,0,0.4);
+      --neu-inset: inset 0 3px 6px rgba(0,0,0,0.45), inset 0 -1px 1px rgba(255,255,255,0.7);
+      --neu-inset-sm: inset 0 2px 4px rgba(0,0,0,0.4), inset 0 -1px 0 rgba(255,255,255,0.75);
+      --neu-inset-deep: inset 0 4px 8px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    /* 2. GLASSMORPHISM: Frosted translucent layers over vivid aurora gradient */
+    [data-theme="glassmorphism"] {
+      --bg-main: transparent;
+      --bg-elevated: rgba(255, 255, 255, 0.14);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.78);
+      --text-muted: rgba(255, 255, 255, 0.55);
+      --accent-primary: #38bdf8;
+      --accent-secondary: #34d399;
+      --accent-flame: #fb7185;
+      --accent-amber: #facc15;
+      --card-border: rgba(255, 255, 255, 0.28);
+      --neu-flat: 0 8px 32px 0 rgba(15, 23, 42, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      --neu-sm: 0 4px 16px 0 rgba(15, 23, 42, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+      --neu-lg: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      --neu-inset: inset 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 -1px 1px rgba(255, 255, 255, 0.18);
+      --neu-inset-sm: inset 0 2px 4px rgba(0, 0, 0, 0.3), inset 0 -1px 1px rgba(255, 255, 255, 0.15);
+      --neu-inset-deep: inset 0 3px 8px rgba(0, 0, 0, 0.48), inset 0 -1px 1px rgba(255, 255, 255, 0.2);
+    }
+
+    /* 3. CLAYMORPHISM: Playful 3D inflated pastel clay surfaces */
+    [data-theme="claymorphism"] {
+      --bg-main: #e8eeff;
+      --bg-elevated: #f5f7ff;
+      --text-primary: #1e1b4b;
+      --text-secondary: #4338ca;
+      --text-muted: #6366f1;
+      --accent-primary: #6366f1;
+      --accent-secondary: #10b981;
+      --accent-flame: #f43f5e;
+      --accent-amber: #f59e0b;
+      --card-border: rgba(255, 255, 255, 0.85);
+      --neu-flat: 0 12px 24px rgba(99, 102, 241, 0.16), inset -6px -6px 14px rgba(165, 180, 252, 0.55), inset 6px 6px 14px rgba(255, 255, 255, 0.95);
+      --neu-sm: 0 8px 16px rgba(99, 102, 241, 0.14), inset -4px -4px 9px rgba(165, 180, 252, 0.5), inset 4px 4px 9px rgba(255, 255, 255, 0.95);
+      --neu-lg: 0 20px 38px rgba(67, 56, 202, 0.24), inset -8px -8px 18px rgba(165, 180, 252, 0.6), inset 8px 8px 18px rgba(255, 255, 255, 1);
+      --neu-inset: inset 5px 5px 10px rgba(129, 140, 248, 0.35), inset -5px -5px 10px rgba(255, 255, 255, 0.9);
+      --neu-inset-sm: inset 3px 3px 7px rgba(129, 140, 248, 0.3), inset -3px -3px 7px rgba(255, 255, 255, 0.9);
+      --neu-inset-deep: inset 6px 6px 12px rgba(99, 102, 241, 0.42), inset -5px -5px 10px rgba(255, 255, 255, 0.95);
+    }
+
+    /* 4. BRUTALISM: High-contrast Neo-Brutalist pop art, thick black borders & hard shadows */
+    [data-theme="brutalism"] {
+      --bg-main: #fffbeb;
+      --bg-elevated: #ffffff;
+      --text-primary: #09090b;
+      --text-secondary: #27272a;
+      --text-muted: #52525b;
+      --accent-primary: #7c3aed;
+      --accent-secondary: #059669;
+      --accent-flame: #ef4444;
+      --accent-amber: #f59e0b;
+      --card-border: #09090b;
+      --neu-flat: 5px 5px 0px #09090b;
+      --neu-sm: 3px 3px 0px #09090b;
+      --neu-lg: 8px 8px 0px #09090b;
+      --neu-inset: inset 3px 3px 0px rgba(9, 9, 11, 0.14);
+      --neu-inset-sm: inset 2px 2px 0px rgba(9, 9, 11, 0.12);
+      --neu-inset-deep: inset 4px 4px 0px rgba(9, 9, 11, 0.22);
+    }
+
+    /* 5. MINIMALISM: Nordic editorial monochrome, zero clutter, hairline borders */
+    [data-theme="minimalism"] {
+      --bg-main: #fafafa;
+      --bg-elevated: #ffffff;
+      --text-primary: #09090b;
+      --text-secondary: #52525b;
+      --text-muted: #a1a1aa;
+      --accent-primary: #18181b;
+      --accent-secondary: #10b981;
+      --accent-flame: #f43f5e;
+      --accent-amber: #f59e0b;
+      --card-border: #e4e4e7;
+      --neu-flat: 0 1px 2px rgba(0, 0, 0, 0.03);
+      --neu-sm: none;
+      --neu-lg: 0 12px 32px rgba(0, 0, 0, 0.08);
+      --neu-inset: none;
+      --neu-inset-sm: none;
+      --neu-inset-deep: none;
+    }
+
+    /* 6. MAXIMALISM: Electric dopamine pop, bold multi-layered neon & gold glow */
+    [data-theme="maximalism"] {
+      --bg-main: #1a0633;
+      --bg-elevated: #2d0b59;
+      --text-primary: #fff0f5;
+      --text-secondary: #ff9ebb;
+      --text-muted: #d88cff;
+      --accent-primary: #ff007f;
+      --accent-secondary: #00f5d4;
+      --accent-flame: #ffbe0b;
+      --accent-amber: #ffbe0b;
+      --card-border: #00f5d4;
+      --neu-flat: 4px 4px 0px #ff007f, 0 10px 25px rgba(255, 0, 127, 0.35);
+      --neu-sm: 3px 3px 0px #ffbe0b, 0 5px 14px rgba(0, 245, 212, 0.28);
+      --neu-lg: 6px 6px 0px #00f5d4, 0 18px 40px rgba(255, 0, 127, 0.5);
+      --neu-inset: inset 0 3px 8px rgba(0, 0, 0, 0.65), 0 0 10px rgba(0, 245, 212, 0.3);
+      --neu-inset-sm: inset 0 2px 5px rgba(0, 0, 0, 0.6), 0 0 6px rgba(255, 0, 127, 0.3);
+      --neu-inset-deep: inset 0 4px 10px rgba(0, 0, 0, 0.8), 0 0 12px rgba(255, 190, 11, 0.45);
+    }
+
+    /* 7. BENTO GRID: Architectural modular tiles & 2-column Bento layout */
+    [data-theme="bento"] {
+      --bg-main: #f1f5f9;
+      --bg-elevated: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent-primary: #4f46e5;
+      --accent-secondary: #0d9488;
+      --accent-flame: #e11d48;
+      --accent-amber: #d97706;
+      --card-border: rgba(15, 23, 42, 0.08);
+      --neu-flat: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --neu-sm: 0 2px 8px -1px rgba(15, 23, 42, 0.05);
+      --neu-lg: 0 20px 40px -8px rgba(15, 23, 42, 0.14);
+      --neu-inset: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+      --neu-inset-sm: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+      --neu-inset-deep: inset 0 2px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    /* 8. SPATIAL UI: Apple visionOS frosted spatial glass, depth & specular rims */
+    [data-theme="spatial"] {
+      --bg-main: transparent;
+      --bg-elevated: rgba(255, 255, 255, 0.16);
+      --text-primary: #f8fafc;
+      --text-secondary: rgba(248, 250, 252, 0.78);
+      --text-muted: rgba(248, 250, 252, 0.52);
+      --accent-primary: #a78bfa;
+      --accent-secondary: #34d399;
+      --accent-flame: #fb923c;
+      --accent-amber: #fbbf24;
+      --card-border: rgba(255, 255, 255, 0.32);
+      --neu-flat: 0 22px 44px rgba(0, 0, 0, 0.42), inset 0 1.5px 1px rgba(255, 255, 255, 0.45), inset 0 -1px 1px rgba(0, 0, 0, 0.2);
+      --neu-sm: 0 10px 24px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      --neu-lg: 0 32px 64px rgba(0, 0, 0, 0.6), inset 0 1.5px 2px rgba(255, 255, 255, 0.55);
+      --neu-inset: inset 0 2px 8px rgba(0, 0, 0, 0.42), inset 0 -1px 1px rgba(255, 255, 255, 0.2);
+      --neu-inset-sm: inset 0 2px 5px rgba(0, 0, 0, 0.35), inset 0 -1px 1px rgba(255, 255, 255, 0.18);
+      --neu-inset-deep: inset 0 3px 10px rgba(0, 0, 0, 0.55), inset 0 -1px 1px rgba(255, 255, 255, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, textarea {
+      user-select: text;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.45s var(--ease-out-snappy), color 0.45s var(--ease-out-snappy);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Native Android App Container (No Fake Bezel) */
+    .app-shell {
+      width: 100%;
+      max-width: 448px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-main);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top, 8px);
+      padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+      transition: background-color 0.45s var(--ease-out-snappy);
+    }
+
+    .neu-card {
+      background-color: var(--bg-main);
+      box-shadow: var(--neu-flat);
+      border-radius: 24px;
+      border: 1px solid var(--card-border);
+      transition: transform 0.42s var(--spring-snappy), box-shadow 0.42s var(--ease-out-snappy), border-color 0.42s ease, background-color 0.45s ease;
+      will-change: transform;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .neu-card-sm {
+      background-color: var(--bg-main);
+      box-shadow: var(--neu-sm);
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+      transition: transform 0.38s var(--spring-snappy), box-shadow 0.38s var(--ease-out-snappy), background-color 0.45s ease;
+    }
+
+    .neu-inset {
+      background-color: var(--bg-main);
+      box-shadow: var(--neu-inset);
+      border-radius: 20px;
+      transition: box-shadow 0.4s var(--ease-out-snappy), background-color 0.45s ease;
+    }
+
+    .neu-inset-sm {
+      background-color: var(--bg-main);
+      box-shadow: var(--neu-inset-sm);
+      border-radius: 14px;
+      transition: transform 0.38s var(--spring-snappy), box-shadow 0.38s var(--ease-out-snappy), background-color 0.45s ease;
+    }
+
+    .neu-btn-circle {
+      background-color: var(--bg-main);
+      box-shadow: var(--neu-sm);
+      border-radius: 9999px;
+      border: 1px solid var(--card-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.32s var(--spring-snappy), box-shadow 0.32s var(--ease-out-snappy), color 0.3s ease;
+      user-select: none;
+      will-change: transform;
+    }
+
+    .neu-btn-circle:active,
+    .neu-btn-circle.is-pressed {
+      box-shadow: var(--neu-inset-sm);
+      transform: scale(0.9);
+    }
+
+    .neu-btn-pill {
+      background-color: var(--bg-main);
+      box-shadow: var(--neu-sm);
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+      cursor: pointer;
+      transition: transform 0.32s var(--spring-snappy), box-shadow 0.32s var(--ease-out-snappy), color 0.3s ease;
+      user-select: none;
+      will-change: transform;
+    }
+
+    .neu-btn-pill:active,
+    .neu-btn-pill.is-active {
+      box-shadow: var(--neu-inset-sm);
+      transform: scale(0.95);
+    }
+
+    .neu-check-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background-color: var(--bg-main);
+      box-shadow: var(--neu-sm);
+      border: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.42s var(--spring-snappy), box-shadow 0.38s var(--ease-out-snappy), border-color 0.38s ease;
+      position: relative;
+      flex-shrink: 0;
+      will-change: transform;
+    }
+
+    .neu-check-btn:active {
+      transform: scale(0.86);
+    }
+
+    .neu-check-btn.completed {
+      box-shadow: var(--neu-inset-deep);
+      border-color: transparent;
+    }
+
+    .neu-check-btn.just-POP {
+      animation: checkSpringPop 0.54s var(--spring-snappy);
+    }
+
+    /* Smooth SVG Checkmark Stroke Draw (420ms) */
+    .check-svg {
+      width: 20px;
+      height: 20px;
+      overflow: visible;
+    }
+
+    .check-svg path {
+      fill: none;
+      stroke: var(--text-muted);
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 24;
+      stroke-dashoffset: 0;
+      opacity: 0.4;
+      transform: scale(0.86);
+      transform-origin: center;
+      transition: stroke-dashoffset 0.42s var(--ease-out-snappy), opacity 0.32s ease, transform 0.42s var(--spring-snappy), stroke 0.32s ease;
+    }
+
+    .neu-check-btn.completed .check-svg path {
+      opacity: 1;
+      transform: scale(1.08);
+      stroke-dashoffset: 0;
+    }
+
+    .neu-check-btn.just-POP .check-svg path {
+      animation: svgCheckDraw 0.44s var(--ease-out-snappy) forwards;
+    }
+
+    @keyframes svgCheckDraw {
+      0% {
+        stroke-dashoffset: 24;
+        transform: scale(0.65);
+      }
+      65% {
+        stroke-dashoffset: 0;
+        transform: scale(1.18);
+      }
+      100% {
+        stroke-dashoffset: 0;
+        transform: scale(1.08);
+      }
+    }
+
+    @keyframes checkSpringPop {
+      0% { transform: scale(0.8); }
+      45% { transform: scale(1.22) rotate(-6deg); }
+      75% { transform: scale(0.95) rotate(3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* Vertical Bar Track in Weekly Analytics */
+    .bar-track {
+      width: 24px;
+      height: 112px;
+      border-radius: 999px;
+      background-color: var(--bg-main);
+      box-shadow: var(--neu-inset-sm);
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.36s var(--spring-snappy);
+    }
+
+    .group:active .bar-track {
+      transform: scale(0.92);
+    }
+
+    .bar-fill {
+      width: 100%;
+      border-radius: 999px;
+      transition: height 0.58s var(--spring-bar), background 0.4s ease, opacity 0.4s ease;
+      box-shadow: 0 2px 10px rgba(108, 92, 231, 0.38);
+      min-height: 6px;
+      position: relative;
+      overflow: hidden;
+      will-change: height;
+    }
+
+    /* Luminous shimmer on active progress bars */
+    .bar-fill.has-shimmer::after,
+    .linear-bar-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        110deg,
+        transparent 15%,
+        rgba(255, 255, 255, 0.42) 50%,
+        transparent 85%
+      );
+      transform: translateX(-120%);
+      animation: smoothShimmer 2.8s infinite cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes smoothShimmer {
+      0% { transform: translateX(-120%); }
+      65%, 100% { transform: translateX(120%); }
+    }
+
+    /* Day Strip Selector Pill */
+    .day-pill {
+      border-radius: 18px;
+      padding: 10px 4px;
+      background-color: var(--bg-main);
+      box-shadow: var(--neu-sm);
+      border: 1px solid var(--card-border);
+      cursor: pointer;
+      transition: transform 0.38s var(--spring-snappy), box-shadow 0.38s var(--ease-out-snappy), border-color 0.38s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      user-select: none;
+      will-change: transform;
+    }
+
+    .day-pill:active {
+      transform: scale(0.9);
+    }
+
+    .day-pill.selected {
+      box-shadow: var(--neu-inset-deep);
+      border-color: transparent;
+      animation: dayPillBounce 0.48s var(--spring-snappy) forwards;
+    }
+
+    @keyframes dayPillBounce {
+      0% { transform: scale(0.88); }
+      55% { transform: scale(1.06); }
+      100% { transform: scale(0.98); }
+    }
+
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.65s var(--spring-bar);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+      filter: drop-shadow(0 0 5px rgba(108, 92, 231, 0.35));
+    }
+
+    /* Fancy Liquid Fill Wave inside Progress Ring */
+    .liquid-gauge-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .liquid-wave {
+      position: absolute;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(180deg, rgba(108, 92, 231, 0.16), rgba(0, 184, 148, 0.22));
+      border-radius: 40%;
+      top: 100%;
+      transition: top 0.68s var(--spring-bar);
+      animation: liquidSpin 7s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes liquidSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .ring-celebrate {
+      animation: ringCelebratePulse 0.68s var(--spring-snappy);
+    }
+
+    @keyframes ringCelebratePulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.12) rotate(3deg); }
+      75% { transform: scale(0.97) rotate(-2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes pulseFlame {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+        filter: drop-shadow(0 0 5px rgba(255, 118, 117, 0.55));
+      }
+      50% {
+        transform: scale(1.18) rotate(-5deg);
+        filter: drop-shadow(0 0 11px rgba(255, 118, 117, 0.95));
+      }
+    }
+
+    .flame-pulse {
+      animation: pulseFlame 1.8s infinite ease-in-out;
+      display: inline-block;
+    }
+
+    @keyframes popIn3D {
+      0% {
+        opacity: 0;
+        transform: perspective(600px) translateY(20px) rotateX(-10deg) scale(0.94);
+      }
+      65% {
+        opacity: 1;
+        transform: perspective(600px) translateY(-3px) rotateX(2deg) scale(1.015);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(600px) translateY(0) rotateX(0deg) scale(1);
+      }
+    }
+
+    .habit-item-anim {
+      opacity: 0;
+      animation: popIn3D 0.48s var(--spring-snappy) forwards;
+      animation-delay: calc(var(--stagger-idx, 0) * 60ms);
+    }
+
+    @keyframes cardCompletePulse {
+      0% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-4px) scale(1.022); }
+      75% { transform: translateY(1px) scale(0.995); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .card-just-completed {
+      animation: cardCompletePulse 0.55s var(--spring-snappy);
+    }
+
+    .card-just-completed::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(
+        105deg,
+        transparent 10%,
+        rgba(255, 255, 255, 0.5) 50%,
+        transparent 90%
+      );
+      transform: skewX(-20deg);
+      animation: cardSheenSweep 0.68s var(--ease-out-snappy) forwards;
+      pointer-events: none;
+    }
+
+    [data-theme="dark"] .card-just-completed::after {
+      background: linear-gradient(
+        105deg,
+        transparent 10%,
+        rgba(255, 255, 255, 0.14) 50%,
+        transparent 90%
+      );
+    }
+
+    @keyframes cardSheenSweep {
+      0% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    @keyframes iconFlipBounce {
+      0% { transform: scale(0.82) rotateY(0deg); }
+      45% { transform: scale(1.22) rotateY(180deg) rotateZ(-8deg); }
+      75% { transform: scale(1.06) rotateY(360deg) rotateZ(4deg); }
+      100% { transform: scale(1) rotateY(360deg) rotateZ(0deg); }
+    }
+
+    .icon-just-popped {
+      animation: iconFlipBounce 0.58s var(--spring-snappy);
+    }
+
+    @keyframes streakPillPop {
+      0% { transform: scale(0.85); }
+      50% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+
+    .streak-just-popped {
+      animation: streakPillPop 0.5s var(--spring-snappy);
+    }
+
+    @keyframes numPop {
+      0% { transform: scale(0.9); }
+      50% { transform: scale(1.14); }
+      100% { transform: scale(1); }
+    }
+
+    .num-tick-pop {
+      animation: numPop 0.42s var(--spring-snappy);
+    }
+
+    @keyframes floatUpFade {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 6px) scale(0.7);
+      }
+      25% {
+        opacity: 1;
+        transform: translate(-50%, -10px) scale(1.1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -38px) scale(0.95);
+      }
+    }
+
+    .floating-streak-badge {
+      position: fixed;
+      z-index: 60;
+      pointer-events: none;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-main);
+      box-shadow: var(--neu-sm);
+      border: 1px solid var(--card-border);
+      animation: floatUpFade 0.88s var(--ease-out-snappy) forwards;
+      white-space: nowrap;
+    }
+
+    @keyframes themeSpinMorph {
+      0% { transform: rotate(-160deg) scale(0.5); opacity: 0.3; }
+      65% { transform: rotate(15deg) scale(1.15); opacity: 1; }
+      100% { transform: rotate(0deg) scale(1); opacity: 1; }
+    }
+
+    .theme-icon-spin {
+      animation: themeSpinMorph 0.52s var(--spring-snappy);
+    }
+
+    /* Primary Add Habit FAB Breathing Aura & Fancy Dock Animations */
+    @keyframes fabFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .fab-levitate {
+      animation: fabFloat 3.2s ease-in-out infinite;
+    }
+
+    /* Ensure the Bottom Navigation Dock never clips the protruding + button */
+    .bottom-dock-card {
+      overflow: visible !important;
+      border-radius: 26px;
+      transition: transform 0.4s var(--spring-snappy), box-shadow 0.4s var(--ease-out-snappy), background-color 0.45s ease;
+    }
+
+    /* Contained ambient sheen layer inside the dock so overflow remains visible for the + button */
+    .dock-ambient-clip {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .dock-ambient-clip::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(
+        105deg,
+        transparent 10%,
+        rgba(255, 255, 255, 0.32) 50%,
+        transparent 90%
+      );
+      transform: skewX(-22deg);
+      animation: dockSheenWave 6.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] .dock-ambient-clip::after {
+      background: linear-gradient(
+        105deg,
+        transparent 10%,
+        rgba(255, 255, 255, 0.08) 50%,
+        transparent 90%
+      );
+    }
+
+    @keyframes dockSheenWave {
+      0%, 55% { left: -130%; }
+      100% { left: 160%; }
+    }
+
+    /* Sculpted Neumorphic Crown around the Floating + Button */
+    .fab-dock-crown {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      margin-top: -28px;
+      border-radius: 9999px;
+      background-color: var(--bg-main);
+      box-shadow: var(--neu-sm);
+      border: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      cursor: pointer;
+      transition: transform 0.42s var(--spring-snappy), box-shadow 0.38s var(--ease-out-snappy), background-color 0.45s ease;
+    }
+
+    .fab-dock-crown:active {
+      transform: scale(0.88) translateY(2px);
+      box-shadow: var(--neu-inset-sm);
+    }
+
+    /* Pulsing Halo Ring behind the + FAB */
+    .fab-aura-ring {
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      opacity: 0.22;
+      filter: blur(6px);
+      animation: fabAuraPulse 2.6s ease-in-out infinite;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    @keyframes fabAuraPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.18; }
+      50% { transform: scale(1.12); opacity: 0.38; }
+    }
+
+    /* Responsive Dock Navigation Item Button */
+    .dock-nav-btn {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 16px;
+      width: 100%;
+      min-width: 0;
+      cursor: pointer;
+      transition: transform 0.38s var(--spring-snappy), background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+      user-select: none;
+    }
+
+    .dock-nav-btn:active {
+      transform: scale(0.88);
+    }
+
+    .dock-nav-btn.is-dock-active {
+      box-shadow: var(--neu-inset-sm);
+    }
+
+    .dock-nav-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      opacity: 0;
+      transform: scale(0.3);
+      transition: opacity 0.35s ease, transform 0.42s var(--spring-snappy);
+    }
+
+    .dock-nav-btn.has-dot .dock-nav-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Fancy Icon Micro-Animations for Dock Actions */
+    @keyframes dockIconBounce {
+      0% { transform: scale(1) translateY(0); }
+      40% { transform: scale(1.28) translateY(-5px) rotate(-6deg); }
+      75% { transform: scale(0.94) translateY(1px) rotate(3deg); }
+      100% { transform: scale(1) translateY(0) rotate(0); }
+    }
+
+    @keyframes dockGearSpin {
+      0% { transform: rotate(0deg) scale(0.85); }
+      60% { transform: rotate(195deg) scale(1.2); }
+      100% { transform: rotate(180deg) scale(1); }
+    }
+
+    @keyframes dockFabLaunch {
+      0% { transform: scale(0.82) rotate(0deg); }
+      50% { transform: scale(1.18) rotate(195deg); }
+      100% { transform: scale(1) rotate(180deg); }
+    }
+
+    .dock-anim-bounce {
+      animation: dockIconBounce 0.52s var(--spring-snappy);
+    }
+
+    .dock-anim-spin {
+      animation: dockGearSpin 0.56s var(--spring-snappy);
+    }
+
+    .dock-anim-fab {
+      animation: dockFabLaunch 0.56s var(--spring-snappy);
+    }
+
+    /* Smooth Bottom Sheet & Modal Transitions (440ms) */
+    @keyframes sheetSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(42px) scale(0.94);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-sheet-enter {
+      animation: sheetSlideUp 0.44s var(--spring-snappy) forwards;
+    }
+
+    /* --- 1. SKEUOMORPHISM OVERRIDES --- */
+    [data-theme="skeuomorphism"] body {
+      background-color: #c8c1b8;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 4px),
+        linear-gradient(180deg, #d8d2c9 0%, #bfb7ac 100%);
+    }
+    [data-theme="skeuomorphism"] .neu-card,
+    [data-theme="skeuomorphism"] .neu-card-sm {
+      background: linear-gradient(180deg, #ece7e0 0%, #d5cec4 100%);
+      border: 1px solid #fffcf7;
+      outline: 1px solid rgba(74, 64, 54, 0.25);
+    }
+    [data-theme="skeuomorphism"] .neu-btn-circle,
+    [data-theme="skeuomorphism"] .neu-btn-pill,
+    [data-theme="skeuomorphism"] .neu-check-btn,
+    [data-theme="skeuomorphism"] .day-pill {
+      background: linear-gradient(180deg, #f7f4ef 0%, #cfc7bc 100%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+    [data-theme="skeuomorphism"] .neu-inset,
+    [data-theme="skeuomorphism"] .neu-inset-sm,
+    [data-theme="skeuomorphism"] .bar-track,
+    [data-theme="skeuomorphism"] .day-pill.selected,
+    [data-theme="skeuomorphism"] .neu-check-btn.completed {
+      background: linear-gradient(180deg, #23201d 0%, #332e2a 100%);
+      color: #f6ad55 !important;
+      border: 1px solid rgba(255,255,255,0.45);
+    }
+    [data-theme="skeuomorphism"] .day-pill.selected span {
+      color: #fbd38d !important;
+      text-shadow: 0 0 6px rgba(246, 173, 85, 0.6);
+    }
+
+    /* --- 2. GLASSMORPHISM OVERRIDES --- */
+    [data-theme="glassmorphism"] body {
+      background: radial-gradient(circle at 15% 15%, #ec4899 0%, transparent 45%),
+                  radial-gradient(circle at 85% 25%, #6366f1 0%, transparent 50%),
+                  radial-gradient(circle at 50% 85%, #06b6d4 0%, transparent 55%),
+                  linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+      background-attachment: fixed;
+    }
+    [data-theme="glassmorphism"] .app-shell {
+      background: transparent;
+    }
+    [data-theme="glassmorphism"] .neu-card,
+    [data-theme="glassmorphism"] .neu-card-sm,
+    [data-theme="glassmorphism"] .neu-btn-circle,
+    [data-theme="glassmorphism"] .neu-btn-pill,
+    [data-theme="glassmorphism"] .neu-check-btn,
+    [data-theme="glassmorphism"] .day-pill {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    [data-theme="glassmorphism"] .neu-inset,
+    [data-theme="glassmorphism"] .neu-inset-sm,
+    [data-theme="glassmorphism"] .bar-track,
+    [data-theme="glassmorphism"] .settings-tab-track {
+      background: rgba(15, 23, 42, 0.36);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    [data-theme="glassmorphism"] #habitModalSheet,
+    [data-theme="glassmorphism"] #settingsModalSheet {
+      background: rgba(15, 23, 42, 0.82) !important;
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+    }
+
+    /* --- 3. CLAYMORPHISM OVERRIDES --- */
+    [data-theme="claymorphism"] .neu-card {
+      background-color: #ffffff;
+      border-radius: 32px;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+    }
+    [data-theme="claymorphism"] .neu-card-sm,
+    [data-theme="claymorphism"] .neu-btn-pill,
+    [data-theme="claymorphism"] .day-pill {
+      background-color: #f8faff;
+      border-radius: 22px;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+    }
+    [data-theme="claymorphism"] .neu-check-btn {
+      background-color: #f8faff;
+      border-radius: 20px;
+    }
+    [data-theme="claymorphism"] .neu-inset,
+    [data-theme="claymorphism"] .neu-inset-sm,
+    [data-theme="claymorphism"] .bar-track {
+      background-color: #dfe7ff;
+      border-radius: 22px;
+    }
+
+    /* --- 4. BRUTALISM OVERRIDES --- */
+    [data-theme="brutalism"] body {
+      background-color: #fef08a;
+      background-image: radial-gradient(#09090b 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    [data-theme="brutalism"] .app-shell {
+      background-color: transparent;
+    }
+    [data-theme="brutalism"] .neu-card,
+    [data-theme="brutalism"] .neu-card-sm,
+    [data-theme="brutalism"] .neu-btn-circle,
+    [data-theme="brutalism"] .neu-btn-pill,
+    [data-theme="brutalism"] .neu-check-btn,
+    [data-theme="brutalism"] .day-pill {
+      background-color: #ffffff;
+      border: 3px solid #09090b !important;
+      border-radius: 8px;
+    }
+    [data-theme="brutalism"] #heroSummaryCard {
+      background-color: #a7f3d0;
+    }
+    [data-theme="brutalism"] .neu-inset,
+    [data-theme="brutalism"] .neu-inset-sm,
+    [data-theme="brutalism"] .bar-track,
+    [data-theme="brutalism"] .settings-tab-track {
+      background-color: #fde047;
+      border: 2.5px solid #09090b !important;
+      border-radius: 6px;
+    }
+    [data-theme="brutalism"] .day-pill.selected,
+    [data-theme="brutalism"] .neu-check-btn.completed,
+    [data-theme="brutalism"] .neu-btn-pill.is-active {
+      background-color: #c4b5fd;
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #09090b !important;
+    }
+    [data-theme="brutalism"] #habitModalSheet,
+    [data-theme="brutalism"] #settingsModalSheet {
+      background-color: #fffbeb !important;
+      border: 4px solid #09090b !important;
+      border-radius: 12px !important;
+    }
+
+    /* --- 5. MINIMALISM OVERRIDES --- */
+    [data-theme="minimalism"] .neu-card,
+    [data-theme="minimalism"] .neu-card-sm {
+      background-color: #ffffff;
+      border: 1px solid #e4e4e7;
+      border-radius: 14px;
+    }
+    [data-theme="minimalism"] .neu-btn-circle,
+    [data-theme="minimalism"] .neu-btn-pill,
+    [data-theme="minimalism"] .neu-check-btn,
+    [data-theme="minimalism"] .day-pill {
+      background-color: #ffffff;
+      border: 1px solid #e4e4e7;
+      border-radius: 10px;
+    }
+    [data-theme="minimalism"] .neu-inset,
+    [data-theme="minimalism"] .neu-inset-sm,
+    [data-theme="minimalism"] .bar-track,
+    [data-theme="minimalism"] .settings-tab-track {
+      background-color: #f4f4f5;
+      border: 1px solid #e4e4e7;
+      border-radius: 10px;
+    }
+    [data-theme="minimalism"] .day-pill.selected,
+    [data-theme="minimalism"] .neu-check-btn.completed,
+    [data-theme="minimalism"] .neu-btn-pill.is-active {
+      background-color: #18181b;
+      color: #ffffff !important;
+      border-color: #18181b;
+    }
+    [data-theme="minimalism"] .day-pill.selected span {
+      color: #ffffff !important;
+    }
+
+    /* --- 6. MAXIMALISM OVERRIDES --- */
+    [data-theme="maximalism"] body {
+      background:
+        radial-gradient(circle at 80% 10%, rgba(255, 0, 127, 0.42), transparent 40%),
+        radial-gradient(circle at 15% 80%, rgba(0, 245, 212, 0.35), transparent 45%),
+        repeating-linear-gradient(45deg, #1a0633 0px, #1a0633 14px, #230844 14px, #230844 28px);
+      background-attachment: fixed;
+    }
+    [data-theme="maximalism"] .app-shell {
+      background: transparent;
+    }
+    [data-theme="maximalism"] .neu-card,
+    [data-theme="maximalism"] .neu-card-sm {
+      background: linear-gradient(135deg, rgba(45, 11, 89, 0.94) 0%, rgba(74, 14, 78, 0.94) 100%);
+      border: 2px solid #00f5d4;
+      border-radius: 22px;
+    }
+    [data-theme="maximalism"] .neu-btn-circle,
+    [data-theme="maximalism"] .neu-btn-pill,
+    [data-theme="maximalism"] .neu-check-btn,
+    [data-theme="maximalism"] .day-pill {
+      background: linear-gradient(135deg, #3b0764 0%, #701a75 100%);
+      border: 2px solid #ffbe0b;
+    }
+    [data-theme="maximalism"] .neu-inset,
+    [data-theme="maximalism"] .neu-inset-sm,
+    [data-theme="maximalism"] .bar-track,
+    [data-theme="maximalism"] .settings-tab-track {
+      background: #110224;
+      border: 1.5px solid #ff007f;
+    }
+    [data-theme="maximalism"] #habitModalSheet,
+    [data-theme="maximalism"] #settingsModalSheet {
+      background: linear-gradient(160deg, #1a0633 0%, #3b0764 100%) !important;
+      border: 2px solid #00f5d4 !important;
+    }
+
+    /* --- 7. BENTO GRID OVERRIDES (2-Column Modular Bento Layout) --- */
+    [data-theme="bento"] .neu-card,
+    [data-theme="bento"] .neu-card-sm {
+      background-color: #ffffff;
+      border-radius: 22px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="bento"] .neu-inset,
+    [data-theme="bento"] .neu-inset-sm,
+    [data-theme="bento"] .bar-track,
+    [data-theme="bento"] .settings-tab-track {
+      background-color: #f1f5f9;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-radius: 14px;
+    }
+    [data-theme="bento"] .neu-btn-circle,
+    [data-theme="bento"] .neu-btn-pill,
+    [data-theme="bento"] .neu-check-btn,
+    [data-theme="bento"] .day-pill {
+      background-color: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+    }
+    [data-theme="bento"] .day-pill.selected {
+      background-color: #eef2ff;
+      border-color: #4f46e5;
+    }
+    [data-theme="bento"] #habitListContainer {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    [data-theme="bento"] #habitListContainer > * {
+      margin-top: 0 !important;
+    }
+    [data-theme="bento"] #habitListContainer > .neu-card {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 14px;
+      min-height: 142px;
+    }
+    [data-theme="bento"] #habitListContainer > .neu-card.text-center {
+      grid-column: 1 / -1;
+    }
+
+    /* --- 8. SPATIAL UI OVERRIDES (Apple visionOS Spatial Glass) --- */
+    [data-theme="spatial"] body {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(167, 139, 250, 0.35) 0%, transparent 55%),
+        radial-gradient(ellipse at 15% 60%, rgba(56, 189, 248, 0.22) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 75%, rgba(52, 211, 153, 0.2) 0%, transparent 50%),
+        linear-gradient(180deg, #1e293b 0%, #0f172a 55%, #090d16 100%);
+      background-attachment: fixed;
+    }
+    [data-theme="spatial"] .app-shell {
+      background: transparent;
+    }
+    [data-theme="spatial"] .neu-card,
+    [data-theme="spatial"] .neu-card-sm,
+    [data-theme="spatial"] .neu-btn-circle,
+    [data-theme="spatial"] .neu-btn-pill,
+    [data-theme="spatial"] .neu-check-btn,
+    [data-theme="spatial"] .day-pill {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.06) 100%);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 28px;
+    }
+    [data-theme="spatial"] .neu-btn-circle {
+      border-radius: 9999px;
+    }
+    [data-theme="spatial"] .neu-inset,
+    [data-theme="spatial"] .neu-inset-sm,
+    [data-theme="spatial"] .bar-track,
+    [data-theme="spatial"] .settings-tab-track {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+    }
+    [data-theme="spatial"] #habitModalSheet,
+    [data-theme="spatial"] #settingsModalSheet {
+      background: linear-gradient(155deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.92) 100%) !important;
+      backdrop-filter: blur(36px) saturate(200%);
+      -webkit-backdrop-filter: blur(36px) saturate(200%);
+    }
+
+    /* Sliding Settings Tab Indicator */
+    .settings-tab-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding: 4px;
+      border-radius: 16px;
+      background-color: var(--bg-main);
+      box-shadow: var(--neu-inset-sm);
+    }
+
+    .settings-tab-thumb {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 4);
+      border-radius: 12px;
+      background-color: var(--bg-main);
+      box-shadow: var(--neu-sm);
+      border: 1px solid var(--card-border);
+      transition: transform 0.42s var(--spring-snappy);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .settings-tab-btn {
+      position: relative;
+      z-index: 1;
+      padding: 6px 2px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: color 0.15s ease, transform 0.12s ease;
+      cursor: pointer;
+    }
+
+    .settings-tab-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Hide scrollbars cleanly */
+    ::-webkit-scrollbar {
+      width: 0px;
+      background: transparent;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- High-FPS Particle & Confetti Overlay Canvas (Pointer-Events None) -->
+  <canvas id="fxCanvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+
+  <div class="app-shell" id="appShell">
+
+    <!-- Header Section: Greeting, Date & Quick Settings Controls (No Fake Status Bar) -->
+    <header class="px-5 sm:px-6 pt-4 pb-3 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span id="greetingBadge" class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full neu-inset-sm flex-shrink-0" style="color: var(--accent-primary);">
+            DAILY FLOW
+          </span>
+          <span id="currentDateText" class="text-xs font-medium truncate" style="color: var(--text-secondary);">
+            Wed, Oct 14
+          </span>
+        </div>
+        <h1 id="greetingTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight mt-1 truncate">
+          Good Morning
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-2.5 flex-shrink-0">
+        <!-- Neumorphic Dark/Light Mode Quick Toggle -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" class="neu-btn-circle w-10 h-10 text-sm" title="Switch Light/Dark Soft UI" aria-label="Toggle Theme">
+          <i id="themeIcon" class="fa-solid fa-moon" style="color: var(--text-primary);"></i>
+        </button>
+
+        <!-- Neumorphic Settings Button -->
+        <button id="settingsHeaderBtn" onclick="openSettingsModal()" class="neu-btn-circle w-10 h-10 text-sm" title="App Settings" aria-label="Open Settings">
+          <i class="fa-solid fa-gear" style="color: var(--accent-primary);"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="px-5 sm:px-6 space-y-5 flex-1">
+      <section id="heroSummaryCard" class="neu-card p-4 sm:p-5 relative overflow-hidden">
+        <div class="flex items-center justify-between gap-3.5 sm:gap-4">
+          <!-- Left: Neumorphic Circular Progress Gauge -->
+          <div id="heroRingContainer" class="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center flex-shrink-0">
+            <!-- Outer Extruded Ring with Inset Track -->
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full neu-inset flex items-center justify-center p-2">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full neu-btn-circle pointer-events-none flex flex-col items-center justify-center liquid-gauge-wrap">
+                <div id="liquidWaveFill" class="liquid-wave" style="top: 100%;"></div>
+                <span id="dailyPercentText" class="font-mono-num text-lg sm:text-xl font-extrabold relative z-10" style="color: var(--accent-primary);">0%</span>
+                <span class="text-[9px] uppercase tracking-wider font-bold relative z-10" style="color: var(--text-muted);">Done</span>
+              </div>
+            </div>
+            <!-- SVG Ring Overlay -->
+            <svg class="absolute inset-0 w-24 h-24 sm:w-28 sm:h-28 pointer-events-none" viewBox="0 0 112 112">
+              <defs>
+                <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6c5ce7" />
+                  <stop offset="100%" stop-color="#00b894" />
+                </linearGradient>
+              </defs>
+              <circle
+                id="progressRingCircle"
+                class="progress-ring-circle"
+                stroke="url(#progressGrad)"
+                stroke-width="7"
+                stroke-linecap="round"
+                fill="transparent"
+                r="47"
+                cx="56"
+                cy="56"
+                stroke-dasharray="295.31"
+                stroke-dashoffset="295.31"
+              />
+            </svg>
+          </div>
+
+          <!-- Right: Streak Stats & Selected Day Summary -->
+          <div class="flex-1 min-w-0 space-y-2.5">
+            <!-- Top Row: Day Label + Non-Overflowing Streak Badge -->
+            <div class="flex items-center justify-between gap-2 min-w-0">
+              <p id="selectedDayBanner" class="text-[11px] font-bold uppercase tracking-wider truncate" style="color: var(--text-secondary);">
+                Today's Goals
+              </p>
+              <!-- Overall Streak Badge -->
+              <div class="neu-inset-sm px-2.5 py-1 inline-flex items-center gap-1.5 flex-shrink-0 whitespace-nowrap" style="white-space: nowrap; flex-shrink: 0;">
+                <i class="fa-solid fa-fire-flame-curved text-xs sm:text-sm flame-pulse" style="color: var(--accent-flame);"></i>
+                <span class="font-mono-num text-xs font-extrabold leading-none" id="overallStreakCount">0d</span>
+                <span class="text-[9px] font-bold uppercase tracking-wider leading-none" style="color: var(--text-muted);">Streak</span>
+              </div>
+            </div>
+
+            <!-- Completed Goals Heading (Full width of right column) -->
+            <h2 id="completedCountText" class="text-base sm:text-lg font-extrabold leading-tight truncate">
+              0 of 4 Completed
+            </h2>
+
+            <!-- Inset Linear Progress Bar -->
+            <div class="w-full h-3 rounded-full neu-inset-sm p-0.5 overflow-hidden">
+              <div
+                id="linearProgressBar"
+                class="h-full rounded-full relative overflow-hidden linear-bar-shimmer"
+                style="width: 0%; transition: width 0.58s var(--spring-bar); background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));"
+              ></div>
+            </div>
+
+            <!-- Motivational Micro-Status -->
+            <div class="flex items-center justify-between gap-2 text-xs min-w-0">
+              <span id="motivationalText" class="font-medium truncate block flex-1 min-w-0" style="color: var(--text-secondary);">
+                Tap any goal below to log progress
+              </span>
+              <button
+                id="jumpTodayBtn"
+                onclick="selectToday()"
+                class="hidden text-[10px] font-bold px-2.5 py-0.5 rounded-full neu-btn-pill flex-shrink-0 whitespace-nowrap"
+                style="color: var(--accent-primary);"
+              >
+                Today <i class="fa-solid fa-rotate-left ml-0.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="7-Day Week Selector">
+        <div class="flex items-center justify-between mb-2.5 px-1">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--text-secondary);">
+            Week Log Selector
+          </h3>
+          <span id="weekRangeLabel" class="text-xs font-semibold font-mono-num" style="color: var(--text-muted);">
+            Oct 12 – Oct 18
+          </span>
+        </div>
+        <div id="daySelectorStrip" class="grid grid-cols-7 gap-2">
+          <!-- Populated dynamically via JS (Mon - Sun) -->
+        </div>
+      </section>
+
+      <section class="neu-card p-4 sm:p-5" aria-label="Weekly Streak Chart">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div class="min-w-0">
+            <h3 class="text-sm font-extrabold tracking-tight flex items-center gap-2">
+              <i class="fa-solid fa-chart-simple" style="color: var(--accent-primary);"></i>
+              <span class="truncate">Weekly Streak Chart</span>
+            </h3>
+            <p class="text-[11px] font-medium mt-0.5 truncate" style="color: var(--text-secondary);">
+              Tap any day bar to inspect or log habits
+            </p>
+          </div>
+          <div class="neu-inset-sm px-3.5 py-1.5 inline-flex flex-col items-center justify-center text-center flex-shrink-0 whitespace-nowrap" style="white-space: nowrap; flex-shrink: 0;">
+            <span id="weeklyAvgBadge" class="font-mono-num text-xs font-extrabold leading-tight" style="color: var(--accent-secondary);">0%</span>
+            <span class="text-[9px] font-bold uppercase tracking-wider leading-tight mt-0.5" style="color: var(--text-muted);">Week Avg</span>
+          </div>
+        </div>
+
+        <!-- 7-Day Neumorphic Inset Bar Chart -->
+        <div id="weeklyBarChart" class="grid grid-cols-7 gap-2 pt-1 pb-1">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-2">
+            <h3 class="text-base font-extrabold tracking-tight">Daily Goals</h3>
+            <span id="habitTotalPill" class="text-xs font-mono-num font-bold px-2.5 py-0.5 rounded-full neu-inset-sm" style="color: var(--accent-primary);">
+              4
+            </span>
+          </div>
+
+          <!-- Filter Pills: All / Pending / Done -->
+          <div class="flex items-center gap-1.5">
+            <button onclick="setFilter('all')" id="filter-all" class="neu-btn-pill is-active text-[11px] font-bold px-3 py-1.5" style="color: var(--accent-primary);">
+              All
+            </button>
+            <button onclick="setFilter('pending')" id="filter-pending" class="neu-btn-pill text-[11px] font-bold px-3 py-1.5" style="color: var(--text-secondary);">
+              Todo
+            </button>
+            <button onclick="setFilter('done')" id="filter-done" class="neu-btn-pill text-[11px] font-bold px-3 py-1.5" style="color: var(--text-secondary);">
+              Done
+            </button>
+          </div>
+        </div>
+
+        <!-- Habit Cards Container -->
+        <div id="habitListContainer" class="space-y-3.5">
+          <!-- Dynamically rendered habit cards -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Responsive Unclipped Bottom Navigation Dock -->
+    <nav
+      aria-label="Bottom Navigation"
+      class="fixed left-1/2 -translate-x-1/2 w-full max-w-[448px] px-3.5 sm:px-5 z-30 pointer-events-none"
+      style="bottom: calc(12px + env(safe-area-inset-bottom, 0px));"
+    >
+      <div id="bottomNavDock" class="neu-card bottom-dock-card px-2 sm:px-3.5 py-2 flex items-center pointer-events-auto">
+        <!-- Contained Shimmer Wave Layer (Does not clip the elevated + button) -->
+        <div class="dock-ambient-clip"></div>
+
+        <div class="grid grid-cols-5 items-center w-full gap-1 relative z-10">
+          <!-- 1. Today Button -->
+          <button
+            type="button"
+            id="dockTodayBtn"
+            onclick="selectToday(event)"
+            class="dock-nav-btn has-dot"
+            style="color: var(--accent-primary);"
+          >
+            <i id="dockTodayIcon" class="fa-solid fa-calendar-day text-sm sm:text-base transition-transform duration-300"></i>
+            <span class="text-[10px] font-extrabold tracking-tight truncate max-w-full">Today</span>
+            <span class="dock-nav-dot"></span>
+          </button>
+
+          <!-- 2. Check All Button -->
+          <button
+            type="button"
+            id="dockCheckAllBtn"
+            onclick="completeAllForSelectedDay(event)"
+            class="dock-nav-btn"
+            style="color: var(--text-secondary);"
+          >
+            <i id="dockCheckAllIcon" class="fa-solid fa-check-double text-sm sm:text-base transition-transform duration-300"></i>
+            <span class="text-[10px] font-bold tracking-tight truncate max-w-full">Check All</span>
+            <span class="dock-nav-dot"></span>
+          </button>
+
+          <!-- 3. Center Elevated Neumorphic + Button (Unclipped) -->
+          <div class="flex flex-col items-center justify-center">
+            <button
+              type="button"
+              id="dockAddHabitBtn"
+              onclick="openHabitModal(event)"
+              class="fab-dock-crown group fab-levitate"
+              style="color: var(--accent-primary);"
+              title="Add New Habit"
+              aria-label="Add New Habit"
+            >
+              <span class="fab-aura-ring"></span>
+              <div
+                id="dockAddHabitOrb"
+                class="w-11 h-11 rounded-full flex items-center justify-center text-white shadow-md transition-transform duration-300 group-active:scale-90"
+                style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));"
+              >
+                <i id="dockAddHabitIcon" class="fa-solid fa-plus text-lg transition-transform duration-300 group-hover:rotate-90"></i>
+              </div>
+            </button>
+            <span class="text-[9px] font-extrabold uppercase tracking-wider mt-1 opacity-75" style="color: var(--accent-primary);">
+              New
+            </span>
+          </div>
+
+          <!-- 4. Manage Mode Button -->
+          <button
+            type="button"
+            id="manageModeBtn"
+            onclick="toggleDeleteMode(event)"
+            class="dock-nav-btn"
+            style="color: var(--text-secondary);"
+          >
+            <i id="dockManageIcon" class="fa-solid fa-sliders text-sm sm:text-base transition-transform duration-300"></i>
+            <span class="text-[10px] font-bold tracking-tight truncate max-w-full">Manage</span>
+            <span class="dock-nav-dot" style="background: var(--accent-flame);"></span>
+          </button>
+
+          <!-- 5. Settings Button -->
+          <button
+            type="button"
+            id="dockSettingsBtn"
+            onclick="openSettingsModal(event)"
+            class="dock-nav-btn"
+            style="color: var(--text-secondary);"
+          >
+            <i id="dockSettingsIcon" class="fa-solid fa-gear text-sm sm:text-base transition-transform duration-300"></i>
+            <span class="text-[10px] font-bold tracking-tight truncate max-w-full">Settings</span>
+            <span class="dock-nav-dot"></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Create Habit Modal -->
+    <div
+      id="habitModalBackdrop"
+      class="fixed inset-0 bg-black/40 backdrop-blur-xs z-40 hidden items-end sm:items-center justify-center p-0 sm:p-4"
+      onclick="handleBackdropClick(event)"
+    >
+      <div
+        id="habitModalSheet"
+        class="w-full max-w-[420px] rounded-t-[32px] sm:rounded-[32px] p-6 space-y-5 modal-sheet-enter"
+        style="background-color: var(--bg-main); box-shadow: var(--neu-lg); border: 1px solid var(--card-border);"
+        onclick="event.stopPropagation()"
+      >
+        <!-- Drag Handle -->
+        <div class="w-12 h-1.5 rounded-full neu-inset-sm mx-auto"></div>
+
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold tracking-tight">Create New Habit</h2>
+            <p class="text-xs font-medium" style="color: var(--text-secondary);">Build your daily ritual with soft tactile tracking</p>
+          </div>
+          <button onclick="closeHabitModal()" class="neu-btn-circle w-9 h-9 text-xs" style="color: var(--text-secondary);">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <form id="addHabitForm" onsubmit="handleCreateHabit(event)" class="space-y-4">
+          <!-- Habit Title Input -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--text-secondary);">
+              Habit Title
+            </label>
+            <div class="neu-inset-sm px-4 py-3 flex items-center gap-3">
+              <i id="previewFormIcon" class="fa-solid fa-code text-base" style="color: var(--accent-primary);"></i>
+              <input
+                type="text"
+                id="habitNameInput"
+                required
+                maxlength="42"
+                placeholder="e.g., Read 20 Pages, Meditation..."
+                class="w-full bg-transparent border-none outline-none text-sm font-semibold placeholder:opacity-50"
+                style="color: var(--text-primary);"
+              />
+            </div>
+          </div>
+
+          <!-- Daily Goal Subtitle / Target -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--text-secondary);">
+              Category / Target Note
+            </label>
+            <div class="neu-inset-sm px-4 py-2.5">
+              <input
+                type="text"
+                id="habitSubInput"
+                maxlength="34"
+                placeholder="e.g., 45 mins focus • Mind & Craft"
+                class="w-full bg-transparent border-none outline-none text-xs font-semibold placeholder:opacity-50"
+                style="color: var(--text-primary);"
+              />
+            </div>
+          </div>
+
+          <!-- Icon Picker Grid -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--text-secondary);">
+              Choose Icon
+            </label>
+            <div id="iconPickerGrid" class="grid grid-cols-6 gap-2.5">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+
+          <!-- Accent Color Picker -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--text-secondary);">
+              Glow Accent Color
+            </label>
+            <div id="colorPickerGrid" class="flex items-center gap-3">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+
+          <!-- Form Action Buttons -->
+          <div class="pt-2 flex items-center gap-3">
+            <button
+              type="button"
+              onclick="closeHabitModal()"
+              class="neu-btn-pill flex-1 py-3 text-xs font-bold"
+              style="color: var(--text-secondary);"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="neu-btn-pill flex-1 py-3 text-xs font-extrabold text-white shadow-md"
+              style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));"
+            >
+              <i class="fa-solid fa-plus mr-1"></i> Save Habit
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Dedicated Neumorphic Settings Modal (Theme, Whole Data, Rate Us, Help) -->
+    <div
+      id="settingsModalBackdrop"
+      class="fixed inset-0 bg-black/45 backdrop-blur-xs z-40 hidden items-end sm:items-center justify-center p-0 sm:p-4"
+      onclick="handleSettingsBackdropClick(event)"
+    >
+      <div
+        id="settingsModalSheet"
+        class="w-full max-w-[430px] max-h-[88vh] rounded-t-[32px] sm:rounded-[32px] flex flex-col overflow-hidden modal-sheet-enter"
+        style="background-color: var(--bg-main); box-shadow: var(--neu-lg); border: 1px solid var(--card-border);"
+        onclick="event.stopPropagation()"
+      >
+        <!-- Top Drag Bar & Modal Header -->
+        <div class="px-6 pt-4 pb-3 border-b" style="border-color: var(--card-border);">
+          <div class="w-12 h-1.5 rounded-full neu-inset-sm mx-auto mb-3"></div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl neu-inset-sm flex items-center justify-center" style="color: var(--accent-primary);">
+                <i class="fa-solid fa-gear text-sm"></i>
+              </div>
+              <div>
+                <h2 class="text-base font-extrabold tracking-tight">Settings & Control</h2>
+                <p class="text-[11px] font-medium" style="color: var(--text-secondary);">Customize appearance, backup data & guide</p>
+              </div>
+            </div>
+            <button onclick="closeSettingsModal()" class="neu-btn-circle w-9 h-9 text-xs" style="color: var(--text-secondary);" aria-label="Close Settings">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <!-- Section Quick-Jump Pills with Smooth 180ms Sliding Thumb -->
+          <div class="settings-tab-track mt-3.5">
+            <div id="settingsTabThumb" class="settings-tab-thumb"></div>
+            <button type="button" onclick="switchSettingsTab('theme')" id="stab-theme" class="settings-tab-btn" style="color: var(--accent-primary);">
+              Theme
+            </button>
+            <button type="button" onclick="switchSettingsTab('data')" id="stab-data" class="settings-tab-btn" style="color: var(--text-secondary);">
+              Whole Data
+            </button>
+            <button type="button" onclick="switchSettingsTab('rate')" id="stab-rate" class="settings-tab-btn" style="color: var(--text-secondary);">
+              Rate Us
+            </button>
+            <button type="button" onclick="switchSettingsTab('help')" id="stab-help" class="settings-tab-btn" style="color: var(--text-secondary);">
+              Help
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrollable Settings Content Body -->
+        <div id="settingsScrollBody" class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1">
+
+          <!-- 1. THEME & PREFERENCES SECTION -->
+          <div id="settings-sec-theme" class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-palette text-xs" style="color: var(--accent-primary);"></i>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--text-secondary);">
+                  Theme & UI Design Styles
+                </h3>
+              </div>
+              <span id="activeStyleBadge" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full neu-inset-sm" style="color: var(--accent-primary);">
+                Neumorphism
+              </span>
+            </div>
+
+            <div class="neu-card-sm p-4 space-y-4">
+              <!-- Classic Neumorphism Light & Dark Row -->
+              <div>
+                <p class="text-[10px] font-extrabold uppercase tracking-wider mb-2 px-0.5" style="color: var(--text-muted);">
+                  Default Soft UI (Neumorphism)
+                </p>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <!-- Light Soft UI Card -->
+                  <button
+                    type="button"
+                    id="themeCard-light"
+                    onclick="setThemeMode('light')"
+                    class="neu-btn-pill p-2.5 flex items-center gap-2.5 text-left"
+                  >
+                    <div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 shadow-sm" style="background: #e0e5ec; color: #31344b; border: 1px solid #ffffff;">
+                      <i class="fa-solid fa-sun text-xs" style="color: #e17055;"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-extrabold truncate">Light Soft UI</p>
+                      <p class="text-[10px] font-medium truncate" style="color: var(--text-muted);">Classic Daylight</p>
+                    </div>
+                  </button>
+
+                  <!-- Dark Soft UI Card -->
+                  <button
+                    type="button"
+                    id="themeCard-dark"
+                    onclick="setThemeMode('dark')"
+                    class="neu-btn-pill p-2.5 flex items-center gap-2.5 text-left"
+                  >
+                    <div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 shadow-sm" style="background: #292d32; color: #e6ecf5; border: 1px solid #353b42;">
+                      <i class="fa-solid fa-moon text-xs" style="color: #fbbf24;"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-extrabold truncate">Dark Soft UI</p>
+                      <p class="text-[10px] font-medium truncate" style="color: var(--text-muted);">OLED Matte Slate</p>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 8 Complete UI Design Styles Grid -->
+              <div>
+                <p class="text-[10px] font-extrabold uppercase tracking-wider mb-2 px-0.5" style="color: var(--text-muted);">
+                  8 Signature UI Design Paradigms
+                </p>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <!-- 1. Skeuomorphism -->
+                  <button
+                    type="button"
+                    id="themeCard-skeuomorphism"
+                    onclick="setThemeMode('skeuomorphism')"
+                    class="neu-btn-pill p-2.5 flex items-center gap-2.5 text-left"
+                  >
+                    <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(180deg, #f7f4ef 0%, #bfb7ac 100%); color: #c05621; border: 1px solid #ffffff; box-shadow: inset 0 1px 0 #fff, 0 2px 5px rgba(0,0,0,0.3);">
+                      <i class="fa-solid fa-sliders text-xs"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-extrabold truncate">Skeuomorphism</p>
+                      <p class="text-[10px] font-medium truncate" style="color: var(--text-muted);">Metal & LED Tactile</p>
+                    </div>
+                  </button>
+
+                  <!-- 2. Glassmorphism -->
+                  <button
+                    type="button"
+                    id="themeCard-glassmorphism"
+                    onclick="setThemeMode('glassmorphism')"
+                    class="neu-btn-pill p-2.5 flex items-center gap-2.5 text-left"
+                  >
+                    <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #ec4899, #6366f1); color: #ffffff; border: 1px solid rgba(255,255,255,0.6);">
+                      <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-extrabold truncate">Glassmorphism</p>
+                      <p class="text-[10px] font-medium truncate" style="color: var(--text-muted);">Frosted Blur & Glow</p>
+                    </div>
+                  </button>
+
+                  <!-- 3. Claymorphism -->
+                  <button
+                    type="button"
+                    id="themeCard-claymorphism"
+                    onclick="setThemeMode('claymorphism')"
+                    class="neu-btn-pill p-2.5 flex items-center gap-2.5 text-left"
+                  >
+                    <div class="w-9 h-9 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: #e0e7ff; color: #4f46e5; box-shadow: inset -3px -3px 6px rgba(99,102,241,0.35), inset 3px 3px 6px #ffffff;">
+                      <i class="fa-solid fa-cloud text-xs"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-extrabold truncate">Claymorphism</p>
+                      <p class="text-[10px] font-medium truncate" style="color: var(--text-muted);">3D Puffy Pastel Clay</p>
+                    </div>
+                  </button>
+
+                  <!-- 4. Brutalism -->
+                  <button
+                    type="button"
+                    id="themeCard-brutalism"
+                    onclick="setThemeMode('brutalism')"
+                    class="neu-btn-pill p-2.5 flex items-center gap-2.5 text-left"
+                  >
+                    <div class="w-9 h-9 rounded-md flex items-center justify-center flex-shrink-0" style="background: #fde047; color: #09090b; border: 2.5px solid #09090b; box-shadow: 2px 2px 0px #09090b;">
+                      <i class="fa-solid fa-bolt text-xs"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-extrabold truncate">Brutalism</p>
+                      <p class="text-[10px] font-medium truncate" style="color: var(--text-muted);">Bold Ink & Hard Pop</p>
+                    </div>
+                  </button>
+
+                  <!-- 5. Minimalism -->
+                  <button
+                    type="button"
+                    id="themeCard-minimalism"
+                    onclick="setThemeMode('minimalism')"
+                    class="neu-btn-pill p-2.5 flex items-center gap-2.5 text-left"
+                  >
+                    <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background: #ffffff; color: #09090b; border: 1px solid #d4d4d8;">
+                      <i class="fa-solid fa-minus text-xs"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-extrabold truncate">Minimalism</p>
+                      <p class="text-[10px] font-medium truncate" style="color: var(--text-muted);">Pure Swiss Editorial</p>
+                    </div>
+                  </button>
+
+                  <!-- 6. Maximalism -->
+                  <button
+                    type="button"
+                    id="themeCard-maximalism"
+                    onclick="setThemeMode('maximalism')"
+                    class="neu-btn-pill p-2.5 flex items-center gap-2.5 text-left"
+                  >
+                    <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #ff007f, #3b0764); color: #00f5d4; border: 2px solid #ffbe0b;">
+                      <i class="fa-solid fa-fire-flame-simple text-xs"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-extrabold truncate">Maximalism</p>
+                      <p class="text-[10px] font-medium truncate" style="color: var(--text-muted);">Electric Neon Pop</p>
+                    </div>
+                  </button>
+
+                  <!-- 7. Bento Grid -->
+                  <button
+                    type="button"
+                    id="themeCard-bento"
+                    onclick="setThemeMode('bento')"
+                    class="neu-btn-pill p-2.5 flex items-center gap-2.5 text-left"
+                  >
+                    <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style="background: #ffffff; color: #4f46e5; border: 1px solid #cbd5e1;">
+                      <i class="fa-solid fa-table-cells-large text-xs"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-extrabold truncate">Bento Grid</p>
+                      <p class="text-[10px] font-medium truncate" style="color: var(--text-muted);">2-Col Modular Tiles</p>
+                    </div>
+                  </button>
+
+                  <!-- 8. Spatial UI -->
+                  <button
+                    type="button"
+                    id="themeCard-spatial"
+                    onclick="setThemeMode('spatial')"
+                    class="neu-btn-pill p-2.5 flex items-center gap-2.5 text-left"
+                  >
+                    <div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0" style="background: linear-gradient(145deg, rgba(167,139,250,0.45), rgba(15,23,42,0.85)); color: #f8fafc; border: 1px solid rgba(255,255,255,0.5);">
+                      <i class="fa-solid fa-vr-cardboard text-xs"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-extrabold truncate">Spatial UI</p>
+                      <p class="text-[10px] font-medium truncate" style="color: var(--text-muted);">visionOS Depth Glass</p>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Sound Effects Row -->
+              <div class="neu-inset-sm p-3 flex items-center justify-between">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-xl neu-card-sm flex items-center justify-center flex-shrink-0" style="color: var(--accent-primary);">
+                    <i id="settingsSoundIcon" class="fa-solid fa-volume-high text-xs"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-xs font-extrabold truncate">Tactile Sound Effects</p>
+                    <p class="text-[10px] font-medium truncate" style="color: var(--text-secondary);">Soft audio feedback on habit check</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  id="settingsSoundBtn"
+                  onclick="toggleSound()"
+                  class="neu-btn-pill px-3.5 py-1.5 text-[11px] font-extrabold flex-shrink-0"
+                  style="color: var(--accent-primary);"
+                >
+                  ON
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. WHOLE DATA (STATS, BACKUP & CLEAR) SECTION -->
+          <div id="settings-sec-data" class="space-y-3">
+            <div class="flex items-center gap-2 px-1">
+              <i class="fa-solid fa-database text-xs" style="color: var(--accent-secondary);"></i>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--text-secondary);">
+                Whole Data & Backup
+              </h3>
+            </div>
+
+            <div class="neu-card-sm p-4 space-y-4">
+              <!-- Lifetime Metrics Grid -->
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="neu-inset-sm p-3 text-center">
+                  <p id="statTotalHabits" class="font-mono-num text-base font-extrabold" style="color: var(--accent-primary);">0</p>
+                  <p class="text-[10px] font-bold uppercase tracking-wider mt-0.5" style="color: var(--text-muted);">Active Habits</p>
+                </div>
+                <div class="neu-inset-sm p-3 text-center">
+                  <p id="statTotalCheckins" class="font-mono-num text-base font-extrabold" style="color: var(--accent-secondary);">0</p>
+                  <p class="text-[10px] font-bold uppercase tracking-wider mt-0.5" style="color: var(--text-muted);">Total Check-ins</p>
+                </div>
+                <div class="neu-inset-sm p-3 text-center">
+                  <p id="statBestStreak" class="font-mono-num text-base font-extrabold" style="color: var(--accent-flame);">0d</p>
+                  <p class="text-[10px] font-bold uppercase tracking-wider mt-0.5" style="color: var(--text-muted);">Best Streak</p>
+                </div>
+                <div class="neu-inset-sm p-3 text-center">
+                  <p id="statActiveDays" class="font-mono-num text-base font-extrabold" style="color: var(--text-primary);">0</p>
+                  <p class="text-[10px] font-bold uppercase tracking-wider mt-0.5" style="color: var(--text-muted);">Days Logged</p>
+                </div>
+              </div>
+
+              <!-- Export & Import Buttons -->
+              <div class="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onclick="exportWholeData()"
+                  class="neu-btn-pill py-2.5 px-3 flex items-center justify-center gap-2 text-xs font-extrabold"
+                  style="color: var(--accent-primary);"
+                >
+                  <i class="fa-solid fa-file-arrow-down"></i>
+                  <span>Export JSON</span>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="triggerImportData()"
+                  class="neu-btn-pill py-2.5 px-3 flex items-center justify-center gap-2 text-xs font-extrabold"
+                  style="color: var(--accent-secondary);"
+                >
+                  <i class="fa-solid fa-file-arrow-up"></i>
+                  <span>Import JSON</span>
+                </button>
+                <input
+                  type="file"
+                  id="importFileInput"
+                  accept=".json,application/json"
+                  class="hidden"
+                  onchange="handleImportFile(event)"
+                />
+              </div>
+
+              <!-- Danger Zone: Clear All Data -->
+              <div class="pt-1">
+                <button
+                  type="button"
+                  id="clearAllDataBtn"
+                  onclick="promptClearAllData()"
+                  class="neu-btn-pill w-full py-2.5 px-4 flex items-center justify-center gap-2 text-xs font-extrabold"
+                  style="color: var(--accent-flame);"
+                >
+                  <i class="fa-solid fa-trash-can"></i>
+                  <span>Clear Whole App Data</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. RATE US SECTION -->
+          <div id="settings-sec-rate" class="space-y-3">
+            <div class="flex items-center gap-2 px-1">
+              <i class="fa-solid fa-star text-xs" style="color: var(--accent-amber);"></i>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--text-secondary);">
+                Rate Us
+              </h3>
+            </div>
+
+            <div class="neu-card-sm p-4 text-center space-y-3">
+              <p class="text-xs font-extrabold">Enjoying NeuHabit Tracker?</p>
+              <p id="ratingFeedbackText" class="text-[11px] font-medium" style="color: var(--text-secondary);">
+                Tap a star to rate your experience on Google Play
+              </p>
+
+              <!-- 5-Star Interactive Selector -->
+              <div id="starRatingContainer" class="flex items-center justify-center gap-2.5 py-1">
+                <button type="button" onclick="setAppRating(1)" class="neu-btn-circle w-10 h-10 text-sm star-btn" aria-label="1 Star">
+                  <i class="fa-solid fa-star"></i>
+                </button>
+                <button type="button" onclick="setAppRating(2)" class="neu-btn-circle w-10 h-10 text-sm star-btn" aria-label="2 Stars">
+                  <i class="fa-solid fa-star"></i>
+                </button>
+                <button type="button" onclick="setAppRating(3)" class="neu-btn-circle w-10 h-10 text-sm star-btn" aria-label="3 Stars">
+                  <i class="fa-solid fa-star"></i>
+                </button>
+                <button type="button" onclick="setAppRating(4)" class="neu-btn-circle w-10 h-10 text-sm star-btn" aria-label="4 Stars">
+                  <i class="fa-solid fa-star"></i>
+                </button>
+                <button type="button" onclick="setAppRating(5)" class="neu-btn-circle w-10 h-10 text-sm star-btn" aria-label="5 Stars">
+                  <i class="fa-solid fa-star"></i>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onclick="submitPlayStoreReview()"
+                class="neu-btn-pill w-full py-2.5 text-xs font-extrabold text-white shadow-sm"
+                style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));"
+              >
+                <i class="fa-brands fa-google-play mr-1.5"></i> Rate on Google Play
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. HELP & GUIDE SECTION -->
+          <div id="settings-sec-help" class="space-y-3">
+            <div class="flex items-center gap-2 px-1">
+              <i class="fa-solid fa-circle-question text-xs" style="color: var(--accent-primary);"></i>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--text-secondary);">
+                Help & Quick Guide
+              </h3>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="neu-card-sm p-3.5 space-y-1">
+                <p class="text-xs font-extrabold flex items-center gap-2">
+                  <i class="fa-solid fa-fire text-xs" style="color: var(--accent-flame);"></i>
+                  How are streaks calculated?
+                </p>
+                <p class="text-[11px] font-medium leading-relaxed" style="color: var(--text-secondary);">
+                  Each habit tracks consecutive days completed up to today. Your overall header streak stays active as long as you complete at least one goal every day.
+                </p>
+              </div>
+
+              <div class="neu-card-sm p-3.5 space-y-1">
+                <p class="text-xs font-extrabold flex items-center gap-2">
+                  <i class="fa-solid fa-calendar-check text-xs" style="color: var(--accent-primary);"></i>
+                  Logging or editing past days
+                </p>
+                <p class="text-[11px] font-medium leading-relaxed" style="color: var(--text-secondary);">
+                  Forgot to log yesterday? Tap any day pill in the Week Log Selector or any vertical bar in the Weekly Streak Chart to view and toggle habits for that date.
+                </p>
+              </div>
+
+              <div class="neu-card-sm p-3.5 space-y-1">
+                <p class="text-xs font-extrabold flex items-center gap-2">
+                  <i class="fa-solid fa-shield-halved text-xs" style="color: var(--accent-secondary);"></i>
+                  100% Offline & Private
+                </p>
+                <p class="text-[11px] font-medium leading-relaxed" style="color: var(--text-secondary);">
+                  All habit data is stored locally on your Android device. Use Export JSON anytime in Whole Data to save a personal backup file.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div
+      id="confirmModalBackdrop"
+      class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden items-center justify-center p-5"
+    >
+      <div
+        class="w-full max-w-[340px] rounded-[28px] p-6 space-y-4 text-center"
+        style="background-color: var(--bg-main); box-shadow: var(--neu-lg); border: 1px solid var(--card-border);"
+      >
+        <div class="w-12 h-12 rounded-full neu-inset-sm mx-auto flex items-center justify-center text-lg" style="color: var(--accent-flame);">
+          <i class="fa-solid fa-triangle-exclamation" id="confirmModalIcon"></i>
+        </div>
+        <h3 id="confirmModalTitle" class="text-base font-extrabold">Confirm Action</h3>
+        <p id="confirmModalDesc" class="text-xs font-medium leading-relaxed" style="color: var(--text-secondary);">
+          Are you sure you want to proceed?
+        </p>
+        <div class="flex items-center gap-3 pt-2">
+          <button
+            onclick="closeConfirmModal()"
+            class="neu-btn-pill flex-1 py-2.5 text-xs font-bold"
+            style="color: var(--text-secondary);"
+          >
+            Cancel
+          </button>
+          <button
+            id="confirmModalActionBtn"
+            class="neu-btn-pill flex-1 py-2.5 text-xs font-extrabold"
+            style="color: var(--accent-flame);"
+          >
+            Confirm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Tactile Toast Notification -->
+    <div
+      id="neuToast"
+      class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-3 transition-all duration-300"
+    >
+      <div class="neu-card-sm px-4 py-2.5 flex items-center gap-2.5 text-xs font-bold shadow-lg">
+        <i id="neuToastIcon" class="fa-solid fa-circle-check" style="color: var(--accent-secondary);"></i>
+        <span id="neuToastText">Habit logged!</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'neuhabit_dashboard_state_v1';
+
+    const AVAILABLE_ICONS = [
+      'fa-code',
+      'fa-graduation-cap',
+      'fa-chess-knight',
+      'fa-glass-water',
+      'fa-book-open',
+      'fa-dumbbell',
+      'fa-spa',
+      'fa-person-running',
+      'fa-apple-whole',
+      'fa-moon',
+      'fa-pen-nib',
+      'fa-Language'
+    ].map((ic) => (ic === 'fa-Language' ? 'fa-language' : ic));
+
+    const AVAILABLE_COLORS = [
+      { name: 'Indigo', hex: '#6c5ce7' },
+      { name: 'Mint', hex: '#00b894' },
+      { name: 'Coral', hex: '#ff7675' },
+      { name: 'Ocean', hex: '#0984e3' },
+      { name: 'Amber', hex: '#e17055' },
+      { name: 'Pink', hex: '#fd79a8' }
+    ];
+
+    const THEME_MODES = {
+      light: { label: 'Light Soft UI', icon: 'fa-sun' },
+      dark: { label: 'Dark Soft UI', icon: 'fa-moon' },
+      skeuomorphism: { label: 'Skeuomorphism', icon: 'fa-sliders' },
+      glassmorphism: { label: 'Glassmorphism', icon: 'fa-wand-magic-sparkles' },
+      claymorphism: { label: 'Claymorphism', icon: 'fa-cloud' },
+      brutalism: { label: 'Brutalism', icon: 'fa-bolt' },
+      minimalism: { label: 'Minimalism', icon: 'fa-minus' },
+      maximalism: { label: 'Maximalism', icon: 'fa-fire-flame-simple' },
+      bento: { label: 'Bento Grid', icon: 'fa-table-cells-large' },
+      spatial: { label: 'Spatial UI', icon: 'fa-vr-cardboard' }
+    };
+
+    function formatDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseDateKey(key) {
+      const [y, m, d] = key.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function getTodayKey() {
+      return formatDateKey(new Date());
+    }
+
+    function getCurrentWeekDays() {
+      const now = new Date();
+      const dayOfWeek = now.getDay(); // 0 (Sun) - 6 (Sat)
+      const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday);
+      const days = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + i);
+        days.push(d);
+      }
+      return days;
+    }
+
+    const state = {
+      theme: 'light',
+      soundEnabled: true,
+      selectedDateKey: getTodayKey(),
+      filter: 'all',
+      manageMode: false,
+      habits: [],
+      userRating: 5,
+      newHabitIcon: AVAILABLE_ICONS[0],
+      newHabitColor: AVAILABLE_COLORS[0].hex
+    };
+
+    const animState = {
+      displayedDailyPct: 0,
+      displayedWeekAvg: 0,
+      displayedOverallStreak: 0,
+      lastToggledHabitId: null,
+      lastToggledCompleted: false,
+      skipListStagger: false,
+      tickers: {}
+    };
+
+    const fxEngine = {
+      canvas: null,
+      ctx: null,
+      particles: [],
+      rings: [],
+      rafId: null,
+
+      init() {
+        this.canvas = document.getElementById('fxCanvas');
+        if (!this.canvas) return;
+        this.ctx = this.canvas.getContext('2d');
+        this.resize();
+        window.addEventListener('resize', () => this.resize(), { passive: true });
+      },
+
+      resize() {
+        if (!this.canvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.canvas.width = window.innerWidth * dpr;
+        this.canvas.height = window.innerHeight * dpr;
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      },
+
+      spawnBurst(x, y, colorHex, count = 20) {
+        if (!this.ctx) this.init();
+        if (!this.ctx) return;
+
+        const now = performance.now();
+        this.rings.push({
+          x,
+          y,
+          color: colorHex,
+          startTime: now,
+          duration: 560,
+          maxRadius: 52
+        });
+
+        const shapes = ['star', 'circle', 'ribbon'];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const speed = 75 + Math.random() * 115;
+          this.particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 35,
+            size: 3.5 + Math.random() * 3.5,
+            shape: shapes[i % shapes.length],
+            rotation: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 8,
+            color: i % 4 === 0 ? '#ffffff' : i % 3 === 0 ? '#fdcb6e' : colorHex,
+            startTime: now,
+            duration: 620 + Math.random() * 280
+          });
+        }
+
+        if (!this.rafId) {
+          this.rafId = requestAnimationFrame((ts) => this.loop(ts));
+        }
+      },
+
+      spawnCelebration(rect) {
+        if (!rect) return;
+        const palette = ['#6c5ce7', '#00b894', '#ff7675', '#fdcb6e', '#0984e3', '#fd79a8'];
+        for (let b = 0; b < 4; b++) {
+          setTimeout(() => {
+            const bx = rect.left + rect.width * (0.18 + b * 0.21);
+            const by = rect.top + rect.height * 0.45;
+            const col = palette[b % palette.length];
+            this.spawnBurst(bx, by, col, 18);
+          }, b * 95);
+        }
+      },
+
+      drawStar(ctx, x, y, radius, rot) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.beginPath();
+        for (let i = 0; i < 4; i++) {
+          ctx.lineTo(Math.cos((i * Math.PI) / 2) * radius, Math.sin((i * Math.PI) / 2) * radius);
+          ctx.lineTo(
+            Math.cos(((i + 0.5) * Math.PI) / 2) * (radius * 0.42),
+            Math.sin(((i + 0.5) * Math.PI) / 2) * (radius * 0.42)
+          );
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      },
+
+      loop(now) {
+        const ctx = this.ctx;
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        this.rings = this.rings.filter((r) => {
+          const t = (now - r.startTime) / r.duration;
+          if (t >= 1) return false;
+          const ease = 1 - Math.pow(1 - t, 3);
+          const radius = 10 + ease * (r.maxRadius - 10);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, radius, 0, Math.PI * 2);
+          ctx.strokeStyle = r.color;
+          ctx.globalAlpha = (1 - t) * 0.6;
+          ctx.lineWidth = 3 * (1 - t);
+          ctx.stroke();
+          ctx.restore();
+          return true;
+        });
+
+        const dt = 1 / 60;
+        this.particles = this.particles.filter((p) => {
+          const t = (now - p.startTime) / p.duration;
+          if (t >= 1) return false;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vx *= 0.95;
+          p.vy *= 0.95;
+          p.vy += 175 * dt;
+          p.rotation += p.vRot * dt;
+
+          const scale = 1 - Math.pow(t, 2) * 0.7;
+          ctx.save();
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = 1 - Math.pow(t, 1.6);
+
+          if (p.shape === 'star') {
+            this.drawStar(ctx, p.x, p.y, p.size * 1.45 * scale, p.rotation);
+          } else if (p.shape === 'ribbon') {
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+            ctx.fillRect(-p.size * scale, -p.size * 0.45 * scale, p.size * 2 * scale, p.size * 0.9 * scale);
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * scale, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+          return true;
+        });
+
+        if (this.particles.length > 0 || this.rings.length > 0) {
+          this.rafId = requestAnimationFrame((ts) => this.loop(ts));
+        } else {
+          this.rafId = null;
+        }
+      }
+    };
+
+    function spawnFloatingBadge(x, y, text, colorHex) {
+      const badge = document.createElement('div');
+      badge.className = 'floating-streak-badge';
+      badge.style.left = `${x}px`;
+      badge.style.top = `${y}px`;
+      badge.style.color = colorHex;
+      badge.innerHTML = `<i class="fa-solid fa-fire mr-1"></i>${text}`;
+      document.body.appendChild(badge);
+      setTimeout(() => {
+        if (badge.parentNode) badge.parentNode.removeChild(badge);
+      }, 900);
+    }
+
+    function animateNumberTicker(elId, stateProp, targetVal, suffix = '') {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const startVal = animState[stateProp] ?? 0;
+      if (startVal === targetVal) {
+        el.textContent = `${targetVal}${suffix}`;
+        return;
+      }
+
+      if (animState.tickers[elId]) {
+        cancelAnimationFrame(animState.tickers[elId]);
+      }
+
+      el.classList.remove('num-tick-pop');
+      void el.offsetWidth;
+      el.classList.add('num-tick-pop');
+
+      const duration = 450;
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(startVal + (targetVal - startVal) * eased);
+        el.textContent = `${current}${suffix}`;
+        animState[stateProp] = current;
+
+        if (progress < 1) {
+          animState.tickers[elId] = requestAnimationFrame(step);
+        } else {
+          animState[stateProp] = targetVal;
+          el.textContent = `${targetVal}${suffix}`;
+        }
+      };
+
+      animState.tickers[elId] = requestAnimationFrame(step);
+    }
+
+    let audioCtx = null;
+
+    function playTactileSound(type = 'tap') {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'toggleOn') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.085);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        } else if (type === 'toggleOff') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(480, now);
+          osc.frequency.exponentialRampToValueAtTime(280, now + 0.075);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.085);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(520, now + 0.045);
+          gain.gain.setValueAtTime(0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.start(now);
+          osc.stop(now + 0.055);
+        }
+      } catch (e) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    function createInitialHabits() {
+      const today = new Date();
+      const dKey = (offsetDays) => {
+        const d = new Date(today);
+        d.setDate(today.getDate() - offsetDays);
+        return formatDateKey(d);
+      };
+
+      return [
+        {
+          id: 'habit-coding',
+          title: 'Deep Coding Session',
+          subtitle: '90 mins uninterrupted flow',
+          icon: 'fa-code',
+          color: '#6c5ce7',
+          logs: {
+            [dKey(5)]: true,
+            [dKey(4)]: true,
+            [dKey(3)]: true,
+            [dKey(2)]: true,
+            [dKey(1)]: true,
+            [dKey(0)]: true
+          }
+        },
+        {
+          id: 'habit-study',
+          title: 'Study / Coursework',
+          subtitle: '1 module or lecture notes',
+          icon: 'fa-graduation-cap',
+          color: '#00b894',
+          logs: {
+            [dKey(4)]: true,
+            [dKey(3)]: true,
+            [dKey(2)]: true,
+            [dKey(1)]: true,
+            [dKey(0)]: true
+          }
+        },
+        {
+          id: 'habit-chess',
+          title: 'Play a Chess Match',
+          subtitle: '15+10 Rapid + tactics review',
+          icon: 'fa-chess-knight',
+          color: '#e17055',
+          logs: {
+            [dKey(3)]: true,
+            [dKey(2)]: true,
+            [dKey(1)]: true
+          }
+        },
+        {
+          id: 'habit-water',
+          title: 'Drink 8 Glasses of Water',
+          subtitle: '2.5L daily hydration target',
+          icon: 'fa-glass-water',
+          color: '#0984e3',
+          logs: {
+            [dKey(4)]: true,
+            [dKey(2)]: true,
+            [dKey(1)]: true
+          }
+        }
+      ];
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.theme = THEME_MODES[parsed.theme] ? parsed.theme : 'light';
+          state.soundEnabled = parsed.soundEnabled !== undefined ? Boolean(parsed.soundEnabled) : true;
+          state.userRating = Number(parsed.userRating) || 5;
+          if (Array.isArray(parsed.habits)) {
+            state.habits = parsed.habits;
+          } else {
+            state.habits = createInitialHabits();
+          }
+        } else {
+          state.habits = createInitialHabits();
+          saveState();
+        }
+      } catch (err) {
+        state.habits = createInitialHabits();
+      }
+      applyTheme();
+      updateSoundUI();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            theme: state.theme,
+            soundEnabled: state.soundEnabled,
+            userRating: state.userRating,
+            habits: state.habits
+          })
+        );
+      } catch (err) {
+        // Storage quota fallback
+      }
+    }
+
+    function calculateHabitStreak(habit) {
+      if (!habit || !habit.logs) return 0;
+      let streak = 0;
+      const today = new Date();
+      const todayKey = formatDateKey(today);
+
+      let cursor = new Date(today);
+      if (!habit.logs[todayKey]) {
+        cursor.setDate(cursor.getDate() - 1);
+      }
+
+      while (true) {
+        const key = formatDateKey(cursor);
+        if (habit.logs[key]) {
+          streak++;
+          cursor.setDate(cursor.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function calculateOverallStreak() {
+      if (!state.habits.length) return 0;
+      let streak = 0;
+      const today = new Date();
+      const todayKey = formatDateKey(today);
+
+      const anyDoneOnDate = (key) => state.habits.some((h) => h.logs && h.logs[key]);
+
+      let cursor = new Date(today);
+      if (!anyDoneOnDate(todayKey)) {
+        cursor.setDate(cursor.getDate() - 1);
+      }
+
+      while (true) {
+        const key = formatDateKey(cursor);
+        if (anyDoneOnDate(key)) {
+          streak++;
+          cursor.setDate(cursor.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function calculateBestHabitStreak() {
+      let best = calculateOverallStreak();
+      state.habits.forEach((h) => {
+        const s = calculateHabitStreak(h);
+        if (s > best) best = s;
+      });
+      return best;
+    }
+
+    function renderHeaderGreeting() {
+      const now = new Date();
+      const hr = now.getHours();
+      let greeting = 'Good Evening';
+      if (hr < 12) greeting = 'Good Morning';
+      else if (hr < 17) greeting = 'Good Afternoon';
+
+      const greetingTitle = document.getElementById('greetingTitle');
+      if (greetingTitle) greetingTitle.textContent = greeting;
+
+      const dateText = document.getElementById('currentDateText');
+      if (dateText) {
+        dateText.textContent = now.toLocaleDateString('en-US', {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric'
+        });
+      }
+    }
+
+    function renderHeroProgress() {
+      const totalHabits = state.habits.length;
+      const completedCount = state.habits.filter(
+        (h) => h.logs && h.logs[state.selectedDateKey]
+      ).length;
+      const pct = totalHabits > 0 ? Math.round((completedCount / totalHabits) * 100) : 0;
+
+      const circle = document.getElementById('progressRingCircle');
+      const radius = 47;
+      const circumference = 2 * Math.PI * radius;
+      const offset = circumference - (pct / 100) * circumference;
+      if (circle) {
+        circle.style.strokeDashoffset = offset.toFixed(2);
+      }
+
+      const liquidWave = document.getElementById('liquidWaveFill');
+      if (liquidWave) {
+        liquidWave.style.top = `${100 - pct}%`;
+      }
+
+      animateNumberTicker('dailyPercentText', 'displayedDailyPct', pct, '%');
+      document.getElementById('completedCountText').textContent = `${completedCount} of ${totalHabits} Completed`;
+      document.getElementById('linearProgressBar').style.width = `${pct}%`;
+
+      const todayKey = getTodayKey();
+      const bannerEl = document.getElementById('selectedDayBanner');
+      const jumpBtn = document.getElementById('jumpTodayBtn');
+      if (state.selectedDateKey === todayKey) {
+        bannerEl.textContent = "Today's Goals";
+        jumpBtn.classList.add('hidden');
+      } else {
+        const selDate = parseDateKey(state.selectedDateKey);
+        bannerEl.textContent = selDate.toLocaleDateString('en-US', {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric'
+        });
+        jumpBtn.classList.remove('hidden');
+      }
+
+      const motEl = document.getElementById('motivationalText');
+      if (totalHabits === 0) {
+        motEl.textContent = 'Tap + below to add your first habit';
+      } else if (pct === 100) {
+        motEl.textContent = 'All daily goals crushed! Amazing flow';
+      } else if (pct >= 50) {
+        motEl.textContent = 'Over halfway there — keep the streak alive!';
+      } else if (pct > 0) {
+        motEl.textContent = 'Great start! Check off your next ritual';
+      } else {
+        motEl.textContent = 'Tap any goal below to log progress';
+      }
+
+      const overallStreak = calculateOverallStreak();
+      animateNumberTicker('overallStreakCount', 'displayedOverallStreak', overallStreak, 'd');
+      updateBottomDockState(pct === 100 && totalHabits > 0);
+    }
+
+    function updateBottomDockState(allDoneForDay) {
+      const isToday = state.selectedDateKey === getTodayKey();
+      const todayBtn = document.getElementById('dockTodayBtn');
+      const checkAllBtn = document.getElementById('dockCheckAllBtn');
+      const manageBtn = document.getElementById('manageModeBtn');
+
+      if (todayBtn) {
+        todayBtn.classList.toggle('has-dot', isToday);
+        todayBtn.style.color = isToday ? 'var(--accent-primary)' : 'var(--text-secondary)';
+      }
+
+      if (checkAllBtn) {
+        checkAllBtn.classList.toggle('has-dot', Boolean(allDoneForDay));
+        checkAllBtn.classList.toggle('is-dock-active', Boolean(allDoneForDay));
+        checkAllBtn.style.color = allDoneForDay ? 'var(--accent-secondary)' : 'var(--text-secondary)';
+      }
+
+      if (manageBtn) {
+        manageBtn.classList.toggle('has-dot', state.manageMode);
+        manageBtn.classList.toggle('is-dock-active', state.manageMode);
+        manageBtn.style.color = state.manageMode ? 'var(--accent-flame)' : 'var(--text-secondary)';
+      }
+    }
+
+    function triggerDockIconAnim(iconId, animClass = 'dock-anim-bounce') {
+      const iconEl = document.getElementById(iconId);
+      if (!iconEl) return;
+      iconEl.classList.remove('dock-anim-bounce', 'dock-anim-spin', 'dock-anim-fab');
+      void iconEl.offsetWidth;
+      iconEl.classList.add(animClass);
+    }
+
+    function renderWeekSelectorAndChart() {
+      const weekDays = getCurrentWeekDays();
+      const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const todayKey = getTodayKey();
+      const totalHabits = state.habits.length;
+
+      const rangeEl = document.getElementById('weekRangeLabel');
+      if (rangeEl && weekDays.length === 7) {
+        const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        rangeEl.textContent = `${fmt(weekDays[0])} – ${fmt(weekDays[6])}`;
+      }
+
+      const stripEl = document.getElementById('daySelectorStrip');
+      const chartEl = document.getElementById('weeklyBarChart');
+      stripEl.innerHTML = '';
+      chartEl.innerHTML = '';
+
+      let weekCompletedSum = 0;
+      const weekPossibleSum = totalHabits * 7;
+
+      weekDays.forEach((dateObj, idx) => {
+        const key = formatDateKey(dateObj);
+        const isSelected = key === state.selectedDateKey;
+        const isToday = key === todayKey;
+
+        const completedOnDay = state.habits.filter((h) => h.logs && h.logs[key]).length;
+        weekCompletedSum += completedOnDay;
+        const pct = totalHabits > 0 ? Math.round((completedOnDay / totalHabits) * 100) : 0;
+
+        // 1. Day Selector Pill
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = `day-pill ${isSelected ? 'selected' : ''}`;
+        pill.onclick = () => selectDay(key);
+
+        let dotColor = 'var(--text-muted)';
+        if (pct === 100 && totalHabits > 0) dotColor = 'var(--accent-secondary)';
+        else if (pct > 0) dotColor = 'var(--accent-primary)';
+
+        pill.innerHTML = `
+          <span class="text-[10px] font-bold uppercase tracking-wider" style="color: ${
+            isSelected ? 'var(--accent-primary)' : 'var(--text-secondary)'
+          };">${dayNames[idx]}</span>
+          <span class="font-mono-num text-xs font-extrabold" style="color: ${
+            isSelected ? 'var(--accent-primary)' : 'var(--text-primary)'
+          };">${dateObj.getDate()}</span>
+          <span class="w-1.5 h-1.5 rounded-full transition-transform duration-150 ${
+            isToday ? 'scale-125' : ''
+          }" style="background-color: ${dotColor}; opacity: ${
+            pct > 0 || isToday ? '1' : '0.3'
+          };"></span>
+        `;
+        stripEl.appendChild(pill);
+
+        // 2. Weekly Bar Chart Column
+        const col = document.createElement('div');
+        col.className = 'flex flex-col items-center gap-2 cursor-pointer group select-none';
+        col.onclick = () => selectDay(key);
+
+        const barHeight = totalHabits > 0 ? Math.max(8, pct) : 8;
+        const barGradient =
+          pct === 100
+            ? 'linear-gradient(180deg, var(--accent-secondary), #00cec9)'
+            : 'linear-gradient(180deg, var(--accent-primary), #a29bfe)';
+
+        col.innerHTML = `
+          <span class="font-mono-num text-[10px] font-bold transition-opacity duration-150 ${
+            isSelected ? 'opacity-100' : 'opacity-65 group-hover:opacity-100'
+          }" style="color: ${
+          pct === 100 ? 'var(--accent-secondary)' : 'var(--text-secondary)'
+        };">${completedOnDay}/${totalHabits}</span>
+
+          <div class="bar-track ${isSelected ? 'ring-2 ring-[#6c5ce7]/40' : ''}">
+            <div
+              class="bar-fill ${pct > 0 && isSelected ? 'has-shimmer' : ''}"
+              style="height: ${barHeight}%; background: ${barGradient}; opacity: ${pct > 0 ? 1 : 0.18};"
+            ></div>
+          </div>
+
+          <span class="text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-md ${
+            isSelected ? 'neu-inset-sm' : ''
+          }" style="color: ${
+          isSelected ? 'var(--accent-primary)' : 'var(--text-secondary)'
+        };">${dayNames[idx]}</span>
+        `;
+        chartEl.appendChild(col);
+      });
+
+      const weekAvg = weekPossibleSum > 0 ? Math.round((weekCompletedSum / weekPossibleSum) * 100) : 0;
+      animateNumberTicker('weeklyAvgBadge', 'displayedWeekAvg', weekAvg, '%');
+    }
+
+    function renderHabitList() {
+      const container = document.getElementById('habitListContainer');
+      const totalPill = document.getElementById('habitTotalPill');
+      if (totalPill) totalPill.textContent = String(state.habits.length);
+
+      const weekDays = getCurrentWeekDays();
+      const filteredHabits = state.habits.filter((h) => {
+        const done = Boolean(h.logs && h.logs[state.selectedDateKey]);
+        if (state.filter === 'pending') return !done;
+        if (state.filter === 'done') return done;
+        return true;
+      });
+
+      container.innerHTML = '';
+
+      if (state.habits.length === 0) {
+        const emptyCard = document.createElement('div');
+        emptyCard.className = 'neu-card p-6 text-center space-y-3 habit-item-anim';
+        emptyCard.innerHTML = `
+          <div class="w-12 h-12 rounded-2xl neu-inset-sm mx-auto flex items-center justify-center text-lg" style="color: var(--accent-primary);">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <h4 class="text-sm font-extrabold">Add Your First Habit</h4>
+          <p class="text-xs font-medium leading-relaxed" style="color: var(--text-secondary);">
+            Start building your daily routine with tactile tracking and weekly streak analytics.
+          </p>
+          <button
+            type="button"
+            onclick="openHabitModal()"
+            class="neu-btn-pill px-4 py-2 text-xs font-extrabold text-white shadow-sm inline-flex items-center gap-1.5"
+            style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));"
+          >
+            <i class="fa-solid fa-plus"></i> Create Habit
+          </button>
+        `;
+        container.appendChild(emptyCard);
+        return;
+      }
+
+      if (filteredHabits.length === 0) {
+        const emptyCard = document.createElement('div');
+        emptyCard.className = 'neu-card p-6 text-center space-y-2 habit-item-anim';
+        emptyCard.innerHTML = `
+          <p class="text-xs font-extrabold" style="color: var(--text-secondary);">
+            No ${state.filter === 'done' ? 'completed' : 'pending'} habits for this day
+          </p>
+          <button
+            type="button"
+            onclick="setFilter('all')"
+            class="neu-btn-pill px-3.5 py-1.5 text-[11px] font-bold"
+            style="color: var(--accent-primary);"
+          >
+            Show All Goals
+          </button>
+        `;
+        container.appendChild(emptyCard);
+        return;
+      }
+
+      filteredHabits.forEach((habit, idx) => {
+        const isCompleted = Boolean(habit.logs && habit.logs[state.selectedDateKey]);
+        const streakCount = calculateHabitStreak(habit);
+        const isJustToggled = animState.lastToggledHabitId === habit.id;
+        const isJustCompleted = isJustToggled && animState.lastToggledCompleted;
+
+        const miniDotsHtml = weekDays
+          .map((d) => {
+            const k = formatDateKey(d);
+            const done = Boolean(habit.logs && habit.logs[k]);
+            const isSel = k === state.selectedDateKey;
+            return `<span
+              class="w-2 h-2 rounded-full transition-transform duration-150 ${isSel ? 'ring-1 ring-offset-1 ring-[#6c5ce7] scale-110' : ''}"
+              style="background-color: ${done ? habit.color : 'var(--text-muted)'}; opacity: ${done ? '1' : '0.25'};"
+              title="${k}"
+            ></span>`;
+          })
+          .join('');
+
+        const card = document.createElement('div');
+        const staggerClass = animState.skipListStagger ? '' : 'habit-item-anim';
+        const completePulseClass = isJustCompleted ? 'card-just-completed' : '';
+        card.className = `neu-card p-3.5 sm:p-4 flex items-center justify-between gap-3 ${staggerClass} ${completePulseClass}`;
+        card.style.setProperty('--stagger-idx', idx);
+        if (isJustCompleted) {
+          card.style.borderColor = `${habit.color}66`;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 w-full">
+            <!-- Left: Category Icon in Neumorphic Inset/Extruded Pad -->
+            <div
+              class="w-11 h-11 rounded-2xl ${isCompleted ? 'neu-inset-sm' : 'neu-card-sm'} ${isJustCompleted ? 'icon-just-popped' : ''} flex items-center justify-center flex-shrink-0"
+              style="color: ${habit.color};"
+            >
+              <i class="fa-solid ${habit.icon} text-base"></i>
+            </div>
+
+            <!-- Center: Title, Subtitle, Streak Pill & 7-day Mini Dots -->
+            <div class="flex-1 min-w-0 cursor-pointer" onclick="toggleHabit('${habit.id}', event)">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <h4 class="text-sm font-extrabold truncate transition-opacity duration-150 ${
+                  isCompleted ? 'line-through opacity-75' : ''
+                }">${escapeHtml(habit.title)}</h4>
+              </div>
+
+              <p class="text-[11px] font-medium truncate mt-0.5" style="color: var(--text-secondary);">
+                ${escapeHtml(habit.subtitle || 'Daily consistency goal')}
+              </p>
+
+              <div class="flex items-center flex-wrap gap-2 mt-2">
+                <span class="inline-flex items-center gap-1 text-[10px] font-mono-num font-bold px-2.5 py-1 rounded-full neu-inset-sm whitespace-nowrap flex-shrink-0 leading-none ${isJustCompleted ? 'streak-just-popped' : ''}"
+                      style="color: ${streakCount > 0 ? 'var(--accent-flame)' : 'var(--text-muted)'}; white-space: nowrap; flex-shrink: 0;">
+                  <i class="fa-solid fa-fire text-[10px] ${streakCount > 0 ? 'flame-pulse' : ''}"></i>
+                  <span>${streakCount}d streak</span>
+                </span>
+
+                <div class="flex items-center gap-1 flex-shrink-0" title="This week's completion">
+                  ${miniDotsHtml}
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Tactile Neumorphic Toggle Button or Delete Button in Manage Mode -->
+            <div class="flex items-center gap-2 flex-shrink-0">
+              ${
+                state.manageMode
+                  ? `<button
+                      type="button"
+                      onclick="promptDeleteHabit('${habit.id}')"
+                      class="neu-btn-circle w-9 h-9 text-xs flex-shrink-0"
+                      style="color: var(--accent-flame);"
+                      title="Delete Habit"
+                      aria-label="Delete Habit"
+                    >
+                      <i class="fa-solid fa-trash-can"></i>
+                    </button>`
+                  : ''
+              }
+
+              <button
+                type="button"
+                id="check-btn-${habit.id}"
+                onclick="toggleHabit('${habit.id}', event)"
+                class="neu-check-btn ${isCompleted ? 'completed' : ''} ${isJustToggled ? 'just-POP' : ''}"
+                aria-label="Toggle ${escapeHtml(habit.title)}"
+                style="${
+                  isCompleted
+                    ? `color: ${habit.color}; filter: drop-shadow(0 0 6px ${habit.color}55);`
+                    : ''
+                }"
+              >
+                <svg class="check-svg" viewBox="0 0 24 24">
+                  <path
+                    d="M4.5 12.75l6 6 9-13.5"
+                    style="${isCompleted ? `stroke: ${habit.color};` : ''}"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      animState.lastToggledHabitId = null;
+      animState.lastToggledCompleted = false;
+      animState.skipListStagger = false;
+    }
+
+    function renderAll() {
+      renderHeaderGreeting();
+      renderHeroProgress();
+      renderWeekSelectorAndChart();
+      renderHabitList();
+      renderSettingsStats();
+    }
+
+    function toggleHabit(habitId, evt) {
+      const habit = state.habits.find((h) => h.id === habitId);
+      if (!habit) return;
+      if (!habit.logs) habit.logs = {};
+
+      const btnEl = document.getElementById(`check-btn-${habitId}`);
+      let burstX = window.innerWidth * 0.82;
+      let burstY = window.innerHeight * 0.6;
+      if (btnEl) {
+        const rect = btnEl.getBoundingClientRect();
+        burstX = rect.left + rect.width / 2;
+        burstY = rect.top + rect.height / 2;
+      } else if (evt && evt.clientX) {
+        burstX = evt.clientX;
+        burstY = evt.clientY;
+      }
+
+      const currentVal = Boolean(habit.logs[state.selectedDateKey]);
+      const nextVal = !currentVal;
+
+      animState.lastToggledHabitId = habitId;
+      animState.lastToggledCompleted = nextVal;
+      animState.skipListStagger = true;
+
+      if (nextVal) {
+        habit.logs[state.selectedDateKey] = true;
+        playTactileSound('toggleOn');
+        fxEngine.spawnBurst(burstX, burstY, habit.color, 20);
+        const newStreak = calculateHabitStreak(habit);
+        spawnFloatingBadge(burstX, burstY - 12, `+1 (${newStreak}d)`, habit.color);
+        showToast(`Completed "${habit.title}"`, 'fa-circle-check', habit.color);
+
+        const allDoneNow =
+          state.habits.length > 0 &&
+          state.habits.every((h) => h.logs && h.logs[state.selectedDateKey]);
+        if (allDoneNow) {
+          const heroCard = document.getElementById('heroSummaryCard');
+          const ringContainer = document.getElementById('heroRingContainer');
+          if (ringContainer) {
+            ringContainer.classList.remove('ring-celebrate');
+            void ringContainer.offsetWidth;
+            ringContainer.classList.add('ring-celebrate');
+          }
+          if (heroCard) {
+            setTimeout(() => {
+              fxEngine.spawnCelebration(heroCard.getBoundingClientRect());
+            }, 140);
+          }
+        }
+      } else {
+        delete habit.logs[state.selectedDateKey];
+        playTactileSound('toggleOff');
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    function selectDay(dateKey) {
+      playTactileSound('tap');
+      state.selectedDateKey = dateKey;
+      animState.skipListStagger = false;
+      renderAll();
+    }
+
+    function selectToday(evt) {
+      playTactileSound('tap');
+      triggerDockIconAnim('dockTodayIcon', 'dock-anim-bounce');
+      if (evt && evt.currentTarget) {
+        const rect = evt.currentTarget.getBoundingClientRect();
+        fxEngine.spawnBurst(rect.left + rect.width / 2, rect.top + 10, '#6c5ce7', 10);
+      }
+      state.selectedDateKey = getTodayKey();
+      animState.skipListStagger = false;
+      renderAll();
+    }
+
+    function setFilter(filterType) {
+      playTactileSound('tap');
+      state.filter = filterType;
+      animState.skipListStagger = false;
+
+      ['all', 'pending', 'done'].forEach((f) => {
+        const btn = document.getElementById(`filter-${f}`);
+        if (!btn) return;
+        if (f === filterType) {
+          btn.classList.add('is-active');
+          btn.style.color = 'var(--accent-primary)';
+        } else {
+          btn.classList.remove('is-active');
+          btn.style.color = 'var(--text-secondary)';
+        }
+      });
+
+      renderHabitList();
+    }
+
+    function completeAllForSelectedDay(evt) {
+      triggerDockIconAnim('dockCheckAllIcon', 'dock-anim-bounce');
+      if (state.habits.length === 0) {
+        openHabitModal(evt);
+        return;
+      }
+
+      const allDone = state.habits.every(
+        (h) => h.logs && h.logs[state.selectedDateKey]
+      );
+
+      state.habits.forEach((h) => {
+        if (!h.logs) h.logs = {};
+        if (allDone) {
+          delete h.logs[state.selectedDateKey];
+        } else {
+          h.logs[state.selectedDateKey] = true;
+        }
+      });
+
+      playTactileSound(allDone ? 'toggleOff' : 'toggleOn');
+      if (!allDone) {
+        if (evt && evt.currentTarget) {
+          const rect = evt.currentTarget.getBoundingClientRect();
+          fxEngine.spawnBurst(rect.left + rect.width / 2, rect.top + 8, '#00b894', 16);
+        }
+        const heroCard = document.getElementById('heroSummaryCard');
+        const ringContainer = document.getElementById('heroRingContainer');
+        if (ringContainer) {
+          ringContainer.classList.remove('ring-celebrate');
+          void ringContainer.offsetWidth;
+          ringContainer.classList.add('ring-celebrate');
+        }
+        if (heroCard) {
+          fxEngine.spawnCelebration(heroCard.getBoundingClientRect());
+        }
+      }
+      showToast(
+        allDone ? 'Cleared logs for selected day' : 'All daily goals marked complete!',
+        allDone ? 'fa-rotate-left' : 'fa-trophy',
+        'var(--accent-secondary)'
+      );
+      saveState();
+      renderAll();
+    }
+
+    function toggleDeleteMode(evt) {
+      playTactileSound('tap');
+      triggerDockIconAnim('dockManageIcon', 'dock-anim-bounce');
+      state.manageMode = !state.manageMode;
+      if (state.manageMode && evt && evt.currentTarget) {
+        const rect = evt.currentTarget.getBoundingClientRect();
+        fxEngine.spawnBurst(rect.left + rect.width / 2, rect.top + 10, '#ff7675', 10);
+      }
+      animState.skipListStagger = true;
+      renderAll();
+      if (state.manageMode) {
+        showToast('Manage mode: Tap trash icon to remove a habit', 'fa-sliders', 'var(--accent-flame)');
+      }
+    }
+
+    function promptDeleteHabit(habitId) {
+      const habit = state.habits.find((h) => h.id === habitId);
+      if (!habit) return;
+      openConfirmModal(
+        'Delete Habit?',
+        `Remove "${habit.title}" and its streak history from your tracker?`,
+        'fa-trash-can',
+        () => {
+          state.habits = state.habits.filter((h) => h.id !== habitId);
+          saveState();
+          renderAll();
+          showToast('Habit deleted', 'fa-trash-can', 'var(--accent-flame)');
+        }
+      );
+    }
+
+    function renderModalPickers() {
+      const iconGrid = document.getElementById('iconPickerGrid');
+      const colorGrid = document.getElementById('colorPickerGrid');
+      const previewIcon = document.getElementById('previewFormIcon');
+
+      if (previewIcon) {
+        previewIcon.className = `fa-solid ${state.newHabitIcon} text-base`;
+        previewIcon.style.color = state.newHabitColor;
+      }
+
+      if (iconGrid) {
+        iconGrid.innerHTML = AVAILABLE_ICONS.map((ic) => {
+          const active = ic === state.newHabitIcon;
+          return `<button
+            type="button"
+            onclick="selectHabitIcon('${ic}')"
+            class="neu-btn-pill h-10 flex items-center justify-center text-sm ${active ? 'is-active' : ''}"
+            style="color: ${active ? state.newHabitColor : 'var(--text-secondary)'};"
+          >
+            <i class="fa-solid ${ic}"></i>
+          </button>`;
+        }).join('');
+      }
+
+      if (colorGrid) {
+        colorGrid.innerHTML = AVAILABLE_COLORS.map((c) => {
+          const active = c.hex === state.newHabitColor;
+          return `<button
+            type="button"
+            onclick="selectHabitColor('${c.hex}')"
+            class="w-9 h-9 rounded-full flex items-center justify-center transition-transform duration-150 ${
+              active ? 'scale-110 ring-2 ring-offset-2' : 'opacity-80 hover:opacity-100'
+            }"
+            style="background-color: ${c.hex}; box-shadow: var(--neu-sm);"
+            title="${c.name}"
+          >
+            ${active ? '<i class="fa-solid fa-check text-white text-xs"></i>' : ''}
+          </button>`;
+        }).join('');
+      }
+    }
+
+    function selectHabitIcon(icon) {
+      playTactileSound('tap');
+      state.newHabitIcon = icon;
+      renderModalPickers();
+    }
+
+    function selectHabitColor(colorHex) {
+      playTactileSound('tap');
+      state.newHabitColor = colorHex;
+      renderModalPickers();
+    }
+
+    function openHabitModal(evt) {
+      playTactileSound('tap');
+      triggerDockIconAnim('dockAddHabitIcon', 'dock-anim-fab');
+      const fabBtn = document.getElementById('dockAddHabitBtn');
+      if (fabBtn) {
+        const rect = fabBtn.getBoundingClientRect();
+        fxEngine.spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, state.newHabitColor || '#6c5ce7', 14);
+      }
+      renderModalPickers();
+      const backdrop = document.getElementById('habitModalBackdrop');
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+      setTimeout(() => {
+        const input = document.getElementById('habitNameInput');
+        if (input) input.focus();
+      }, 60);
+    }
+
+    function closeHabitModal() {
+      playTactileSound('tap');
+      const backdrop = document.getElementById('habitModalBackdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'habitModalBackdrop') {
+        closeHabitModal();
+      }
+    }
+
+    function handleCreateHabit(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('habitNameInput');
+      const subInput = document.getElementById('habitSubInput');
+      const title = (nameInput.value || '').trim();
+      const subtitle = (subInput.value || '').trim() || 'Daily consistency goal';
+
+      if (!title) return;
+
+      const newHabit = {
+        id: 'habit-' + Date.now(),
+        title,
+        subtitle,
+        icon: state.newHabitIcon,
+        color: state.newHabitColor,
+        logs: {}
+      };
+
+      state.habits.push(newHabit);
+      nameInput.value = '';
+      subInput.value = '';
+      saveState();
+      closeHabitModal();
+      renderAll();
+      showToast(`Added "${title}"`, 'fa-sparkles', newHabit.color);
+    }
+
+    function openSettingsModal(evt) {
+      playTactileSound('tap');
+      triggerDockIconAnim('dockSettingsIcon', 'dock-anim-spin');
+      if (evt && evt.currentTarget) {
+        const rect = evt.currentTarget.getBoundingClientRect();
+        fxEngine.spawnBurst(rect.left + rect.width / 2, rect.top + 10, '#6c5ce7', 10);
+      }
+      renderSettingsStats();
+      setAppRating(state.userRating, true);
+      const backdrop = document.getElementById('settingsModalBackdrop');
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeSettingsModal() {
+      playTactileSound('tap');
+      const backdrop = document.getElementById('settingsModalBackdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    function handleSettingsBackdropClick(e) {
+      if (e.target.id === 'settingsModalBackdrop') {
+        closeSettingsModal();
+      }
+    }
+
+    function switchSettingsTab(tabKey, skipSound = false) {
+      if (!skipSound) playTactileSound('tap');
+      const tabs = ['theme', 'data', 'rate', 'help'];
+      const activeIdx = Math.max(0, tabs.indexOf(tabKey));
+
+      const thumb = document.getElementById('settingsTabThumb');
+      if (thumb) {
+        thumb.style.transform = `translateX(${activeIdx * 100}%)`;
+      }
+
+      tabs.forEach((t) => {
+        const btn = document.getElementById(`stab-${t}`);
+        if (!btn) return;
+        if (t === tabKey) {
+          btn.style.color = 'var(--accent-primary)';
+        } else {
+          btn.style.color = 'var(--text-secondary)';
+        }
+      });
+
+      const targetSec = document.getElementById(`settings-sec-${tabKey}`);
+      const scrollContainer = document.getElementById('settingsScrollBody');
+      if (targetSec && scrollContainer) {
+        scrollContainer.scrollTo({
+          top: targetSec.offsetTop - 16,
+          behavior: 'smooth'
+        });
+      }
+    }
+
+    function applyTheme() {
+      const modeKey = THEME_MODES[state.theme] ? state.theme : 'light';
+      state.theme = modeKey;
+
+      if (modeKey === 'light') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', modeKey);
+      }
+
+      const meta = THEME_MODES[modeKey];
+      const themeIcon = document.getElementById('themeIcon');
+      if (themeIcon) {
+        themeIcon.className = `fa-solid ${modeKey === 'light' ? 'fa-moon' : meta.icon}`;
+        themeIcon.style.color = modeKey === 'dark' ? 'var(--accent-amber)' : 'var(--accent-primary)';
+        themeIcon.classList.remove('theme-icon-spin');
+        void themeIcon.offsetWidth;
+        themeIcon.classList.add('theme-icon-spin');
+      }
+
+      const activeBadge = document.getElementById('activeStyleBadge');
+      if (activeBadge && meta) {
+        activeBadge.textContent = meta.label;
+      }
+
+      Object.keys(THEME_MODES).forEach((key) => {
+        const cardBtn = document.getElementById(`themeCard-${key}`);
+        if (cardBtn) {
+          const isCurrent = key === modeKey;
+          cardBtn.classList.toggle('is-active', isCurrent);
+          cardBtn.style.borderColor = isCurrent ? 'var(--accent-primary)' : '';
+        }
+      });
+    }
+
+    function toggleTheme() {
+      playTactileSound('tap');
+      const keys = Object.keys(THEME_MODES);
+      const currentIdx = keys.indexOf(state.theme);
+      const nextKey = keys[(currentIdx + 1) % keys.length];
+      state.theme = nextKey;
+      applyTheme();
+      saveState();
+      const meta = THEME_MODES[nextKey];
+      showToast(
+        `${meta.label} style activated`,
+        meta.icon,
+        'var(--accent-primary)'
+      );
+    }
+
+    function setThemeMode(mode) {
+      if (!THEME_MODES[mode]) return;
+      playTactileSound('tap');
+      state.theme = mode;
+      applyTheme();
+      saveState();
+      const meta = THEME_MODES[mode];
+      showToast(
+        `${meta.label} style applied!`,
+        meta.icon,
+        'var(--accent-primary)'
+      );
+    }
+
+    function updateSoundUI() {
+      const btn = document.getElementById('settingsSoundBtn');
+      const icon = document.getElementById('settingsSoundIcon');
+      if (btn) {
+        btn.textContent = state.soundEnabled ? 'ON' : 'OFF';
+        btn.classList.toggle('is-active', state.soundEnabled);
+        btn.style.color = state.soundEnabled ? 'var(--accent-primary)' : 'var(--text-muted)';
+      }
+      if (icon) {
+        icon.className = state.soundEnabled
+          ? 'fa-solid fa-volume-high text-xs'
+          : 'fa-solid fa-volume-xmark text-xs';
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      if (state.soundEnabled) playTactileSound('toggleOn');
+      updateSoundUI();
+      saveState();
+      showToast(
+        state.soundEnabled ? 'Tactile sound enabled' : 'Sound muted',
+        state.soundEnabled ? 'fa-volume-high' : 'fa-volume-xmark',
+        'var(--accent-primary)'
+      );
+    }
+
+    function renderSettingsStats() {
+      const totalHabitsEl = document.getElementById('statTotalHabits');
+      const totalCheckinsEl = document.getElementById('statTotalCheckins');
+      const bestStreakEl = document.getElementById('statBestStreak');
+      const activeDaysEl = document.getElementById('statActiveDays');
+      if (!totalHabitsEl) return;
+
+      let totalCheckins = 0;
+      const uniqueDays = new Set();
+      state.habits.forEach((h) => {
+        if (h.logs) {
+          Object.keys(h.logs).forEach((k) => {
+            if (h.logs[k]) {
+              totalCheckins++;
+              uniqueDays.add(k);
+            }
+          });
+        }
+      });
+
+      totalHabitsEl.textContent = String(state.habits.length);
+      totalCheckinsEl.textContent = String(totalCheckins);
+      bestStreakEl.textContent = `${calculateBestHabitStreak()}d`;
+      activeDaysEl.textContent = String(uniqueDays.size);
+    }
+
+    function exportWholeData() {
+      playTactileSound('tap');
+      const payload = {
+        app: 'NeuHabit',
+        version: '1.0.0',
+        exportedAt: new Date().toISOString(),
+        theme: state.theme,
+        soundEnabled: state.soundEnabled,
+        habits: state.habits
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `neuhabit-backup-${getTodayKey()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON exported!', 'fa-file-arrow-down', 'var(--accent-primary)');
+    }
+
+    function triggerImportData() {
+      playTactileSound('tap');
+      const input = document.getElementById('importFileInput');
+      if (input) input.click();
+    }
+
+    function handleImportFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && Array.isArray(parsed.habits)) {
+            state.habits = parsed.habits;
+            if (parsed.theme && THEME_MODES[parsed.theme]) {
+              state.theme = parsed.theme;
+            }
+            applyTheme();
+            saveState();
+            renderAll();
+            showToast('Backup imported successfully!', 'fa-circle-check', 'var(--accent-secondary)');
+          } else {
+            showToast('Invalid backup JSON format', 'fa-triangle-exclamation', 'var(--accent-flame)');
+          }
+        } catch (err) {
+          showToast('Could not parse JSON file', 'fa-triangle-exclamation', 'var(--accent-flame)');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function promptClearAllData() {
+      openConfirmModal(
+        'Clear Whole App Data?',
+        'This will permanently remove all your habits, check-in logs, and streak history from this device.',
+        'fa-trash-can',
+        () => {
+          state.habits = [];
+          saveState();
+          renderAll();
+          showToast('All app data cleared', 'fa-trash-can', 'var(--accent-flame)');
+        }
+      );
+    }
+
+    function setAppRating(stars, silent = false) {
+      if (!silent) playTactileSound('toggleOn');
+      state.userRating = stars;
+      saveState();
+
+      const btns = document.querySelectorAll('#starRatingContainer .star-btn');
+      btns.forEach((btn, idx) => {
+        const active = idx < stars;
+        btn.style.color = active ? 'var(--accent-amber)' : 'var(--text-muted)';
+        btn.classList.toggle('is-pressed', active);
+      });
+
+      const feedbackEl = document.getElementById('ratingFeedbackText');
+      if (feedbackEl) {
+        const messages = [
+          'Let us know how we can improve!',
+          'Thanks for your honest feedback!',
+          'Glad you like NeuHabit!',
+          'Awesome! Thanks for the 4-star love!',
+          '5 Stars! You made our day!'
+        ];
+        feedbackEl.textContent = messages[Math.max(0, Math.min(4, stars - 1))];
+      }
+    }
+
+    function submitPlayStoreReview() {
+      playTactileSound('toggleOn');
+      showToast(`Thank you for your ${state.userRating}-star rating!`, 'fa-star', 'var(--accent-amber)');
+    }
+
+    let confirmCallback = null;
+
+    function openConfirmModal(title, desc, iconClass, onConfirm) {
+      playTactileSound('tap');
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalDesc').textContent = desc;
+      document.getElementById('confirmModalIcon').className = `fa-solid ${iconClass}`;
+      confirmCallback = onConfirm;
+
+      const actionBtn = document.getElementById('confirmModalActionBtn');
+      actionBtn.onclick = () => {
+        const cb = confirmCallback;
+        closeConfirmModal();
+        if (cb) cb();
+      };
+
+      const backdrop = document.getElementById('confirmModalBackdrop');
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      playTactileSound('tap');
+      confirmCallback = null;
+      const backdrop = document.getElementById('confirmModalBackdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    let toastTimeout = null;
+    function showToast(message, iconClass = 'fa-circle-check', color = 'var(--accent-secondary)') {
+      const toast = document.getElementById('neuToast');
+      const icon = document.getElementById('neuToastIcon');
+      const text = document.getElementById('neuToastText');
+      if (!toast || !icon || !text) return;
+
+      icon.className = `fa-solid ${iconClass}`;
+      icon.style.color = color;
+      text.textContent = message;
+
+      toast.classList.remove('opacity-0', '-translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 1750);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      fxEngine.init();
+      loadState();
+      setAppRating(state.userRating, true);
+      renderAll();
+    });
+  </script>
+</body>
+</html>

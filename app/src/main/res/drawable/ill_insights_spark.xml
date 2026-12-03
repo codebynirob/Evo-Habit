@@ -1,0 +1,37 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="92dp"
+    android:viewportWidth="120"
+    android:viewportHeight="92">
+    <!-- Subtle Grid Horizon -->
+    <path
+        android:strokeColor="#267C6CF6"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M14,74 L106,74" />
+    <!-- Rising Minimalist Trend Wave -->
+    <path
+        android:strokeColor="#10B981"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M18,64 C32,62 38,44 52,48 C66,52 74,24 96,22" />
+    <!-- Nodes -->
+    <path
+        android:fillColor="#7C6CF6"
+        android:pathData="M22,64 A4.5,4.5 0 1,1 21.99,64 Z" />
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M52,43.5 A4.5,4.5 0 1,1 51.99,43.5 Z" />
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M96,17 A5.5,5.5 0 1,1 95.99,17 Z" />
+    <!-- Sparkle Burst Top Right -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M104,10 L105.8,14.2 L110,16 L105.8,17.8 L104,22 L102.2,17.8 L98,16 L102.2,14.2 Z" />
+    <!-- Sparkle Left -->
+    <path
+        android:fillColor="#FB7185"
+        android:pathData="M28,24 L29.6,27.6 L33.2,29.2 L29.6,30.8 L28,34.4 L26.4,30.8 L22.8,29.2 L26.4,27.6 Z" />
+</vector>

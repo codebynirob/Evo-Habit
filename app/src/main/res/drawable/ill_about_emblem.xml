@@ -1,0 +1,29 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- Orbital Ring -->
+    <path
+        android:fillColor="#1A7C6CF6"
+        android:strokeColor="#7C6CF6"
+        android:strokeWidth="2.2"
+        android:pathData="M48,10 A38,38 0 1,1 47.99,10 Z" />
+    <!-- Inner Accent Arc -->
+    <path
+        android:strokeColor="#10B981"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M24,48 A24,24 0 0,1 72,48" />
+    <!-- Minimalist Geometric Sprout / Flame Core -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M48,26 C57,36 62,45 62,54 C62,62 55.8,68 48,68 C40.2,68 34,62 34,54 C34,45 39,36 48,26 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M48,44 C51.5,48.5 53.5,52.5 53.5,56 C53.5,59.2 51,61.5 48,61.5 C45,61.5 42.5,59.2 42.5,56 C42.5,52.5 44.5,48.5 48,44 Z" />
+    <!-- Corner Spark -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M78,18 L79.8,22.2 L84,24 L79.8,25.8 L78,30 L76.2,25.8 L72,24 L76.2,22.2 Z" />
+</vector>
